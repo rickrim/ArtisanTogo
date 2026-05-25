@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&amp;family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-fixed-dim": "#92ccff",
+                    "outline-variant": "#c1c7cf",
+                    "primary-fixed": "#cbe6ff",
+                    "on-primary-container": "#94c5ee",
+                    "on-tertiary-container": "#4c3e00",
+                    "secondary-container": "#71c0fe",
+                    "primary-fixed-dim": "#9bccf6",
+                    "secondary-fixed": "#cce5ff",
+                    "surface-tint": "#2f6388",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed-variant": "#004b73",
+                    "surface-container-low": "#edf4ff",
+                    "on-secondary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "tertiary-fixed-dim": "#e7c433",
+                    "on-error-container": "#93000a",
+                    "on-background": "#091d2e",
+                    "tertiary": "#705d00",
+                    "surface-container-high": "#d9eaff",
+                    "tertiary-fixed": "#ffe174",
+                    "surface-container": "#e3efff",
+                    "on-primary-fixed-variant": "#0e4b6e",
+                    "on-surface": "#091d2e",
+                    "on-primary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "on-tertiary-fixed-variant": "#554500",
+                    "on-surface-variant": "#41474e",
+                    "outline": "#72787f",
+                    "inverse-surface": "#203243",
+                    "background": "#f7f9ff",
+                    "secondary": "#006397",
+                    "on-primary-fixed": "#001e30",
+                    "primary": "#003b5a",
+                    "inverse-on-surface": "#e8f2ff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-error": "#ffffff",
+                    "on-tertiary-fixed": "#221b00",
+                    "surface-dim": "#c9dcf3",
+                    "on-secondary-container": "#004d77",
+                    "surface-variant": "#d1e4fb",
+                    "tertiary-container": "#caa911",
+                    "surface-bright": "#f7f9ff",
+                    "primary-container": "#1a5276",
+                    "on-secondary-fixed": "#001d31",
+                    "inverse-primary": "#9bccf6",
+                    "surface": "#f7f9ff",
+                    "surface-container-highest": "#d1e4fb"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter-mobile": "1rem",
+                    "stack-md": "1rem",
+                    "stack-lg": "2rem",
+                    "touch-target": "48px",
+                    "margin-mobile": "1.25rem",
+                    "stack-sm": "0.5rem"
+            },
+            "fontFamily": {
+                    "label-lg": ["Atkinson Hyperlegible Next"],
+                    "body-md": ["Atkinson Hyperlegible Next"],
+                    "body-lg": ["Atkinson Hyperlegible Next"],
+                    "label-md": ["Atkinson Hyperlegible Next"],
+                    "headline-xl": ["Plus Jakarta Sans"],
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                    "headline-xl": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["22px", {"lineHeight": "28px", "fontWeight": "700"}],
+                    "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #f7f9ff;
+            font-family: 'Atkinson Hyperlegible Next', sans-serif;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen pb-20">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface border-b border-outline-variant flex justify-between items-center px-margin-mobile h-touch-target">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-primary hover:bg-surface-container-high transition-colors p-2 rounded-full active:scale-95 duration-200">arrow_back</button>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary">Notifications</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="font-label-lg text-label-lg text-secondary hover:bg-surface-container-high px-3 py-1.5 rounded-full transition-colors active:scale-95 duration-200" id="markAllRead">
+                Tout marquer comme lu
+            </button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-20 px-margin-mobile max-w-2xl mx-auto">
+<!-- Section: Today -->
+<section class="mb-stack-lg">
+<h2 class="font-label-lg text-label-lg text-on-surface-variant mb-stack-md uppercase tracking-wider">Aujourd'hui</h2>
+<div class="space-y-stack-md">
+<!-- Notification Item: New Message (Unread) -->
+<div class="notification-card bg-white border border-primary-container p-4 rounded-xl flex gap-4 transition-all hover:bg-surface-container-low cursor-pointer relative overflow-hidden group">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary"></div>
+<div class="flex-shrink-0 w-12 h-12 rounded-full bg-primary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[24px]">chat_bubble</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-1">
+<span class="font-label-lg text-label-lg text-primary">Nouveau message</span>
+<span class="font-label-md text-label-md text-outline">10:45</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface font-bold">Mme. Adjoa Mensah</p>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-1">Bonjour Koffi, quand pouvez-vous passer pour la commode ?</p>
+</div>
+</div>
+<!-- Notification Item: Payment Received -->
+<div class="notification-card bg-surface-container-lowest border border-outline-variant p-4 rounded-xl flex gap-4 transition-all hover:bg-surface-container-low cursor-pointer">
+<div class="flex-shrink-0 w-12 h-12 rounded-full bg-tertiary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary text-[24px]">payments</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-1">
+<span class="font-label-lg text-label-lg text-tertiary">Paiement reçu</span>
+<span class="font-label-md text-label-md text-outline">08:20</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface">Virement de 45.000 FCFA reçu pour la mission "Réparation Porte Lomé 2".</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Section: Yesterday -->
+<section class="mb-stack-lg">
+<h2 class="font-label-lg text-label-lg text-on-surface-variant mb-stack-md uppercase tracking-wider">Hier</h2>
+<div class="space-y-stack-md">
+<!-- Notification Item: Appointment Reminder -->
+<div class="notification-card bg-surface-container-lowest border border-outline-variant p-4 rounded-xl flex gap-4 transition-all hover:bg-surface-container-low cursor-pointer">
+<div class="flex-shrink-0 w-12 h-12 rounded-full bg-secondary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-[24px]">event_repeat</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-1">
+<span class="font-label-lg text-label-lg text-secondary">Rappel de RDV</span>
+<span class="font-label-md text-label-md text-outline">Hier, 15:30</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface">N'oubliez pas votre rendez-vous demain à 09:00 avec M. Yao.</p>
+<div class="mt-3 flex gap-2">
+<button class="bg-primary text-white font-label-lg text-label-lg px-4 py-2 rounded-full hover:opacity-90 active:scale-95 duration-200">Voir détails</button>
+</div>
+</div>
+</div>
+<!-- Notification Item: Profile Verified -->
+<div class="notification-card bg-surface-container-lowest border border-outline-variant p-4 rounded-xl flex gap-4 transition-all hover:bg-surface-container-low cursor-pointer">
+<div class="flex-shrink-0 w-12 h-12 rounded-full bg-green-100 flex items-center justify-center">
+<span class="material-symbols-outlined text-green-700 text-[24px]">verified_user</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-1">
+<span class="font-label-lg text-label-lg text-green-700">Profil vérifié</span>
+<span class="font-label-md text-label-md text-outline">Hier, 11:00</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface">Félicitations ! Votre compte artisan a été validé par notre équipe.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Earlier Section -->
+<section>
+<h2 class="font-label-lg text-label-lg text-on-surface-variant mb-stack-md uppercase tracking-wider">Plus tôt</h2>
+<!-- Empty state illustration or more items could go here -->
+<div class="notification-card bg-surface-container-lowest border border-outline-variant p-4 rounded-xl flex gap-4 opacity-75">
+<div class="flex-shrink-0 w-12 h-12 rounded-full bg-outline-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant text-[24px]">info</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-1">
+<span class="font-label-lg text-label-lg text-on-surface-variant">Mise à jour système</span>
+<span class="font-label-md text-label-md text-outline">24 Oct</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">Découvrez les nouvelles fonctionnalités de gestion de devis.</p>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 bg-surface border-t border-outline-variant flex justify-around items-center h-16 pb-safe px-2">
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors active:scale-90 duration-200">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md text-label-md">Accueil</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors active:scale-90 duration-200">
+<span class="material-symbols-outlined">search</span>
+<span class="font-label-md text-label-md">Recherche</span>
+</button>
+<button class="flex flex-col items-center justify-center text-secondary font-bold hover:bg-surface-container-high transition-colors active:scale-90 duration-200">
+<div class="relative">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">handyman</span>
+<span class="absolute -top-1 -right-1 w-2.5 h-2.5 bg-error rounded-full border-2 border-surface"></span>
+</div>
+<span class="font-label-md text-label-md">Missions</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors active:scale-90 duration-200">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-label-md">Profil</span>
+</button>
+</nav>
+<script>
+        document.getElementById('markAllRead').addEventListener('click', function() {
+            const cards = document.querySelectorAll('.notification-card');
+            cards.forEach(card => {
+                // Visual feedback for marking as read
+                card.classList.remove('border-primary-container');
+                card.classList.add('border-outline-variant');
+                card.classList.remove('bg-white');
+                card.classList.add('bg-surface-container-lowest');
+                card.style.opacity = "0.85";
+                
+                // Hide the "unread" indicator line if it exists
+                const indicator = card.querySelector('.absolute.left-0');
+                if (indicator) indicator.style.display = 'none';
+                
+                // Remove bold text from the message preview
+                const boldText = card.querySelector('p.font-bold');
+                if (boldText) boldText.classList.remove('font-bold');
+            });
+            
+            this.innerHTML = 'Tout est lu';
+            this.classList.add('text-outline');
+            this.classList.remove('text-secondary');
+            this.disabled = true;
+        });
+
+        // Add a simple animation effect to cards on scroll
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('translate-y-0', 'opacity-100');
+                    entry.target.classList.remove('translate-y-4', 'opacity-0');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.notification-card').forEach(card => {
+            card.classList.add('transition-all', 'duration-500', 'translate-y-4', 'opacity-0');
+            observer.observe(card);
+        });
+    </script>
+</body></html>

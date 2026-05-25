@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Laisser un avis - ArtisanTogo</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600&amp;family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-fixed-dim": "#92ccff",
+                    "outline-variant": "#c1c7cf",
+                    "primary-fixed": "#cbe6ff",
+                    "on-primary-container": "#94c5ee",
+                    "on-tertiary-container": "#4c3e00",
+                    "secondary-container": "#71c0fe",
+                    "primary-fixed-dim": "#9bccf6",
+                    "secondary-fixed": "#cce5ff",
+                    "surface-tint": "#2f6388",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed-variant": "#004b73",
+                    "surface-container-low": "#edf4ff",
+                    "on-secondary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "tertiary-fixed-dim": "#e7c433",
+                    "on-error-container": "#93000a",
+                    "on-background": "#091d2e",
+                    "tertiary": "#705d00",
+                    "surface-container-high": "#d9eaff",
+                    "tertiary-fixed": "#ffe174",
+                    "surface-container": "#e3efff",
+                    "on-primary-fixed-variant": "#0e4b6e",
+                    "on-surface": "#091d2e",
+                    "on-primary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "on-tertiary-fixed-variant": "#554500",
+                    "on-surface-variant": "#41474e",
+                    "outline": "#72787f",
+                    "inverse-surface": "#203243",
+                    "background": "#f7f9ff",
+                    "secondary": "#006397",
+                    "on-primary-fixed": "#001e30",
+                    "primary": "#003b5a",
+                    "inverse-on-surface": "#e8f2ff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-error": "#ffffff",
+                    "on-tertiary-fixed": "#221b00",
+                    "surface-dim": "#c9dcf3",
+                    "on-secondary-container": "#004d77",
+                    "surface-variant": "#d1e4fb",
+                    "tertiary-container": "#caa911",
+                    "surface-bright": "#f7f9ff",
+                    "primary-container": "#1a5276",
+                    "on-secondary-fixed": "#001d31",
+                    "inverse-primary": "#9bccf6",
+                    "surface": "#f7f9ff",
+                    "surface-container-highest": "#d1e4fb"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter-mobile": "1rem",
+                    "stack-md": "1rem",
+                    "stack-lg": "2rem",
+                    "touch-target": "48px",
+                    "margin-mobile": "1.25rem",
+                    "stack-sm": "0.5rem"
+            },
+            "fontFamily": {
+                    "label-lg": ["Atkinson Hyperlegible Next"],
+                    "body-md": ["Atkinson Hyperlegible Next"],
+                    "body-lg": ["Atkinson Hyperlegible Next"],
+                    "label-md": ["Atkinson Hyperlegible Next"],
+                    "headline-xl": ["Plus Jakarta Sans"],
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                    "headline-xl": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["22px", {"lineHeight": "28px", "fontWeight": "700"}],
+                    "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .star-active {
+            font-variation-settings: 'FILL' 1;
+            color: #705d00;
+        }
+        body {
+            background-color: #f7f9ff;
+            color: #091d2e;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-body-md antialiased">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface dark:bg-surface-container-low border-b border-outline-variant dark:border-outline flex justify-between items-center px-margin-mobile h-touch-target">
+<div class="flex items-center gap-stack-sm">
+<button class="material-symbols-outlined text-primary dark:text-primary-fixed-dim hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors active:scale-95 duration-200 p-2 rounded-full">arrow_back</button>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary dark:text-primary-fixed-dim">ArtisanTogo</h1>
+</div>
+<div class="flex items-center">
+<button class="material-symbols-outlined text-primary dark:text-primary-fixed-dim hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors active:scale-95 duration-200 p-2 rounded-full">notifications</button>
+</div>
+</header>
+<main class="pt-20 pb-10 px-margin-mobile max-w-2xl mx-auto">
+<!-- Artisan Context Card (Bento Style) -->
+<section class="mb-stack-lg animate-in fade-in slide-in-from-bottom-4 duration-700">
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-stack-md flex items-center gap-stack-md">
+<div class="w-16 h-16 rounded-full overflow-hidden border-2 border-primary/10">
+<img alt="Portrait de Koffi" class="w-full h-full object-cover" data-alt="A professional portrait of a skilled Togolese carpenter named Koffi, wearing a clean workshop apron. The background is a soft-focus woodworking shop in Lomé, filled with warm natural sunlight. The image has a clean, high-contrast professional photography style with vibrant tones of deep blue and warm wood, reflecting trust and artisan craftsmanship." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAcao9WHt1mhHK4bgNSS-vwIl0DaTeSDJnJIUx4AhElOb_J2-X58b73l6xLQjGyeOniF5NPfC-jrZl_vSAGb34PbU5D5YLmx6e8sgkfcn4vp-R5d5BpM1oNGfdxsDScC_paFvwNcR4vx70vyDUjwymzB3UHUf6NCQmR3htqt9H8H7wfwvccQxza72zxjNG7qDVOOzAPKy5S1LqC4yRORCrOaWPTZF4J6cu5l2Jmn61cl6Y-T4tsRiscfk4IkWhzWCeBhyFxQ5HBN8"/>
+</div>
+<div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-primary">Koffi Mensah</h2>
+<p class="text-on-surface-variant font-label-lg text-label-lg">Menuisier Professionnel • Mission terminée</p>
+</div>
+<div class="ml-auto bg-tertiary-fixed text-on-tertiary-fixed-variant px-3 py-1 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="font-label-md text-label-md">Vérifié</span>
+</div>
+</div>
+</section>
+<!-- Review Form Container -->
+<form class="space-y-stack-lg" id="reviewForm">
+<!-- Rating Section -->
+<div class="text-center bg-white p-stack-lg rounded-xl border border-outline-variant">
+<p class="font-headline-lg text-headline-lg mb-stack-sm text-primary">Quelle est votre note ?</p>
+<p class="text-on-surface-variant mb-stack-md">Votre avis aide la communauté ArtisanTogo.</p>
+<div class="flex justify-center gap-2" id="starContainer">
+<button class="star-btn transition-transform active:scale-90 duration-150" data-value="1" type="button">
+<span class="material-symbols-outlined text-4xl text-outline-variant hover:text-tertiary">star</span>
+</button>
+<button class="star-btn transition-transform active:scale-90 duration-150" data-value="2" type="button">
+<span class="material-symbols-outlined text-4xl text-outline-variant hover:text-tertiary">star</span>
+</button>
+<button class="star-btn transition-transform active:scale-90 duration-150" data-value="3" type="button">
+<span class="material-symbols-outlined text-4xl text-outline-variant hover:text-tertiary">star</span>
+</button>
+<button class="star-btn transition-transform active:scale-90 duration-150" data-value="4" type="button">
+<span class="material-symbols-outlined text-4xl text-outline-variant hover:text-tertiary">star</span>
+</button>
+<button class="star-btn transition-transform active:scale-90 duration-150" data-value="5" type="button">
+<span class="material-symbols-outlined text-4xl text-outline-variant hover:text-tertiary">star</span>
+</button>
+</div>
+<p class="mt-4 font-label-lg text-label-lg text-tertiary h-6" id="ratingLabel"></p>
+</div>
+<!-- Comment Section -->
+<div class="space-y-2">
+<label class="block font-label-lg text-label-lg text-primary px-1" for="comment">Votre commentaire</label>
+<textarea class="w-full bg-white border-2 border-outline-variant rounded-xl p-4 focus:border-primary focus:ring-0 transition-all text-body-md outline-none placeholder:text-outline" id="comment" placeholder="Parlez-nous de la qualité du travail, du respect des délais et de la courtoisie..." rows="5"></textarea>
+<p class="text-label-md text-on-surface-variant px-1 italic">Conseil : soyez précis pour aider les autres clients.</p>
+</div>
+<!-- Photo Upload Section -->
+<div class="space-y-2">
+<p class="font-label-lg text-label-lg text-primary px-1">Ajouter des photos du travail réalisé</p>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-stack-sm">
+<button class="aspect-square bg-surface-container-high border-2 border-dashed border-outline-variant rounded-xl flex flex-col items-center justify-center gap-2 hover:bg-surface-variant transition-colors group" type="button">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">add_a_photo</span>
+<span class="font-label-md text-label-md text-primary">Ajouter</span>
+</button>
+<!-- Placeholder image card -->
+<div class="relative aspect-square rounded-xl overflow-hidden group">
+<img alt="Meuble réalisé" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A high-quality close-up photograph of a beautifully finished mahogany wood cabinet, showcasing the fine grain and professional joinery. The lighting is soft and artistic, highlighting the rich textures and craftsmanship. The image follows a modern corporate aesthetic with high contrast and professional product photography standards." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC427Xh7f9uhzlRNgDSfbuc1tENcw8yZIavT6IhRNOtGYS9l9R3DKMtAfQJ_Q7W1C4YzH2zQDthtu_tLVezyfxS2yrt_SaOSbY7JyEVo1VHCXtjTpQxNZj3aT3eftlTX7XRVVYYDjhSa0i4IzuiGprY9Yv-eby55N2346Ef7QHxWXWgqnJDs2opsHAVUU2puyN5UDzDu0lOkd2s_JqnNRFW9sLw13C8zQ0VVgg2EEp8ecs8G3h_fIYb4maVBXkTdiRLOE8iE7oON_U"/>
+<button class="absolute top-2 right-2 bg-error text-on-error w-6 h-6 rounded-full flex items-center justify-center shadow-md" type="button">
+<span class="material-symbols-outlined text-[16px]">close</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Confirmation Action -->
+<div class="pt-stack-lg">
+<button class="w-full h-touch-target bg-primary hover:bg-primary-container text-white font-label-lg text-label-lg rounded-full flex items-center justify-center gap-2 transition-all active:scale-95 shadow-lg shadow-primary/20" type="submit">
+<span class="material-symbols-outlined">send</span>
+                    Envoyer mon évaluation
+                </button>
+<button class="w-full mt-stack-md h-touch-target border-2 border-secondary text-secondary font-label-lg text-label-lg rounded-full flex items-center justify-center transition-all hover:bg-secondary/5" type="button">
+                    Annuler
+                </button>
+</div>
+</form>
+</main>
+<!-- BottomNavBar (Suppressed FAB per rules, kept nav as contextual anchor) -->
+<nav class="fixed bottom-0 w-full z-50 bg-surface dark:bg-surface-container-low border-t border-outline-variant dark:border-outline flex justify-around items-center h-16 pb-safe px-2">
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors active:scale-90 duration-200">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md text-label-md">Accueil</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors active:scale-90 duration-200">
+<span class="material-symbols-outlined">search</span>
+<span class="font-label-md text-label-md">Recherche</span>
+</div>
+<!-- Missions is active as this review is part of the mission flow -->
+<div class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed-dim font-bold hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors active:scale-90 duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">handyman</span>
+<span class="font-label-md text-label-md">Missions</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors active:scale-90 duration-200">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-label-md">Profil</span>
+</div>
+</nav>
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const starButtons = document.querySelectorAll('.star-btn');
+            const ratingLabel = document.getElementById('ratingLabel');
+            const labels = ["Inacceptable", "Médiocre", "Satisfaisant", "Excellent", "Exceptionnel"];
+            let currentRating = 0;
+
+            starButtons.forEach((btn, index) => {
+                btn.addEventListener('click', () => {
+                    currentRating = parseInt(btn.dataset.value);
+                    updateStars(currentRating);
+                    ratingLabel.textContent = labels[currentRating - 1];
+                    ratingLabel.classList.add('animate-bounce');
+                    setTimeout(() => ratingLabel.classList.remove('animate-bounce'), 500);
+                });
+
+                btn.addEventListener('mouseenter', () => {
+                    const hoverValue = parseInt(btn.dataset.value);
+                    highlightStars(hoverValue);
+                });
+
+                btn.addEventListener('mouseleave', () => {
+                    updateStars(currentRating);
+                });
+            });
+
+            function highlightStars(count) {
+                starButtons.forEach((btn, i) => {
+                    const icon = btn.querySelector('span');
+                    if (i < count) {
+                        icon.classList.add('text-tertiary');
+                        icon.classList.remove('text-outline-variant');
+                        icon.style.fontVariationSettings = "'FILL' 1";
+                    } else {
+                        icon.classList.remove('text-tertiary');
+                        icon.classList.add('text-outline-variant');
+                        icon.style.fontVariationSettings = "'FILL' 0";
+                    }
+                });
+            }
+
+            function updateStars(count) {
+                starButtons.forEach((btn, i) => {
+                    const icon = btn.querySelector('span');
+                    if (i < count) {
+                        icon.classList.add('star-active');
+                        icon.classList.remove('text-outline-variant');
+                    } else {
+                        icon.classList.remove('star-active');
+                        icon.classList.add('text-outline-variant');
+                        icon.style.fontVariationSettings = "'FILL' 0";
+                    }
+                });
+            }
+
+            const form = document.getElementById('reviewForm');
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                if (currentRating === 0) {
+                    alert("Veuillez sélectionner une note avant d'envoyer.");
+                    return;
+                }
+                
+                const btn = form.querySelector('button[type="submit"]');
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '<span class="material-symbols-outlined animate-spin">sync</span> Envoi en cours...';
+                btn.disabled = true;
+                btn.classList.add('opacity-70');
+
+                setTimeout(() => {
+                    alert('Merci pour votre avis ! Votre évaluation a été publiée avec succès.');
+                    window.history.back();
+                }, 1500);
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Admin Login - Artisan Connect</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Atkinson+Hyperlegible+Next:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary": "#705d00",
+                      "on-background": "#091d2e",
+                      "secondary-fixed": "#cce5ff",
+                      "on-secondary": "#ffffff",
+                      "surface-dim": "#c9dcf3",
+                      "on-secondary-fixed-variant": "#004b73",
+                      "on-primary-container": "#94c5ee",
+                      "error-container": "#ffdad6",
+                      "secondary-fixed-dim": "#92ccff",
+                      "on-surface": "#091d2e",
+                      "secondary": "#006397",
+                      "primary-fixed": "#cbe6ff",
+                      "inverse-surface": "#203243",
+                      "inverse-on-surface": "#e8f2ff",
+                      "surface-container-highest": "#d1e4fb",
+                      "surface-container": "#e3efff",
+                      "on-tertiary-fixed": "#221b00",
+                      "on-surface-variant": "#41474e",
+                      "on-error-container": "#93000a",
+                      "inverse-primary": "#9bccf6",
+                      "error": "#ba1a1a",
+                      "on-tertiary-container": "#4c3e00",
+                      "on-secondary-fixed": "#001d31",
+                      "tertiary-fixed": "#ffe174",
+                      "surface-container-low": "#edf4ff",
+                      "surface": "#f7f9ff",
+                      "outline-variant": "#c1c7cf",
+                      "tertiary-fixed-dim": "#e7c433",
+                      "on-error": "#ffffff",
+                      "primary": "#003b5a",
+                      "on-tertiary-fixed-variant": "#554500",
+                      "on-tertiary": "#ffffff",
+                      "on-secondary-container": "#004d77",
+                      "background": "#f7f9ff",
+                      "outline": "#72787f",
+                      "surface-variant": "#d1e4fb",
+                      "secondary-container": "#71c0fe",
+                      "surface-tint": "#2f6388",
+                      "on-primary": "#ffffff",
+                      "on-primary-fixed-variant": "#0e4b6e",
+                      "on-primary-fixed": "#001e30",
+                      "surface-container-lowest": "#ffffff",
+                      "primary-fixed-dim": "#9bccf6",
+                      "primary-container": "#1a5276",
+                      "tertiary-container": "#caa911",
+                      "surface-container-high": "#d9eaff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter-mobile": "1rem",
+                      "stack-md": "1rem",
+                      "margin-mobile": "1.25rem",
+                      "stack-sm": "0.5rem",
+                      "stack-lg": "2rem",
+                      "touch-target": "48px"
+              },
+              "fontFamily": {
+                      "label-lg": ["Atkinson Hyperlegible Next"],
+                      "headline-lg-mobile": ["Plus Jakarta Sans"],
+                      "label-md": ["Atkinson Hyperlegible Next"],
+                      "body-lg": ["Atkinson Hyperlegible Next"],
+                      "headline-lg": ["Plus Jakarta Sans"],
+                      "headline-xl": ["Plus Jakarta Sans"],
+                      "body-md": ["Atkinson Hyperlegible Next"]
+              },
+              "fontSize": {
+                      "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["22px", {"lineHeight": "28px", "fontWeight": "700"}],
+                      "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                      "headline-xl": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+      </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .bg-mesh-pattern {
+            background-color: #f7f9ff;
+            background-image: radial-gradient(at 0% 0%, #edf4ff 0, transparent 50%), 
+                              radial-gradient(at 100% 100%, #d1e4fb 0, transparent 50%);
+        }
+      </style>
+</head>
+<body class="bg-mesh-pattern min-h-screen flex flex-col font-body-md text-on-background">
+<!-- Header / Brand Section -->
+<header class="w-full flex justify-center pt-stack-lg pb-stack-md">
+<div class="flex flex-col items-center gap-stack-sm">
+<img alt="Togo Artisan Connect Logo" class="w-24 h-24 object-contain" src="https://lh3.googleusercontent.com/aida/ADBb0ujV4W4gYkZfgGx1qMKjp8jB69CNRp3NFL_TsfdoU95h1mbnpSLpBjX8kAfVkOtkzNE1nHkqQ4w6PkgyRL-pPg7hbKaWd69NWIpNDuZ_ux-v5Y_VhRvblBV3AnJJlvsUBrtAscWWKnq_CoRJHSlC6vbv_7ACB_df26hIsubnHJzvsY_ajFEg9W-wBH_EsaDJ2M4DcyUfVwNY5smJcISApa8bfQrpmLt1PjNZv6RhyON-w-Nac1e0dlibVd0"/>
+<h1 class="font-headline-xl text-headline-xl text-primary text-center">Artisan Connect</h1>
+<p class="font-label-lg text-label-lg text-on-surface-variant">Platform Control Center</p>
+</div>
+</header>
+<!-- Login Canvas -->
+<main class="flex-grow flex items-center justify-center px-margin-mobile">
+<div class="w-full max-w-md bg-surface-container-lowest border border-outline-variant rounded-xl p-8 transition-all duration-300">
+<div class="mb-stack-lg text-center">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-2">Secure Administrator Login</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Access Togo's artisan marketplace backend.</p>
+</div>
+<form action="#" class="space-y-6" id="loginForm" method="POST">
+<!-- Email Field -->
+<div class="space-y-2">
+<label class="font-label-lg text-label-lg text-on-surface block" for="email">Email Address</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">mail</span>
+<input class="w-full h-[56px] pl-12 pr-4 bg-surface border border-outline-variant rounded-lg font-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all placeholder:text-outline-variant" id="email" name="email" placeholder="admin@artisanconnect.tg" required="" type="email"/>
+</div>
+</div>
+<!-- Password Field -->
+<div class="space-y-2">
+<div class="flex justify-between items-center">
+<label class="font-label-lg text-label-lg text-on-surface block" for="password">Password</label>
+<a class="font-label-md text-label-md text-secondary hover:underline transition-all" href="#">Forgot Password?</a>
+</div>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">lock</span>
+<input class="w-full h-[56px] pl-12 pr-12 bg-surface border border-outline-variant rounded-lg font-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all placeholder:text-outline-variant" id="password" name="password" placeholder="••••••••" required="" type="password"/>
+<button class="absolute right-4 top-1/2 -translate-y-1/2 text-outline hover:text-primary transition-all touch-target flex items-center justify-center" onclick="togglePassword()" type="button">
+<span class="material-symbols-outlined" id="passwordIcon">visibility</span>
+</button>
+</div>
+</div>
+<!-- Security Check (Simulated) -->
+<div class="flex items-center gap-3 py-2">
+<input class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary" id="remember" type="checkbox"/>
+<label class="font-label-md text-label-md text-on-surface-variant cursor-pointer" for="remember">Remember this device for 30 days</label>
+</div>
+<!-- Sign In Button -->
+<button class="w-full h-[56px] bg-primary-container text-on-primary border border-transparent rounded-lg font-label-lg text-label-lg hover:bg-primary active:scale-[0.98] transition-all flex items-center justify-center gap-2 group shadow-sm" type="submit">
+<span>Sign In</span>
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</form>
+<!-- Support Hook -->
+<div class="mt-8 pt-6 border-t border-outline-variant text-center">
+<p class="font-label-md text-label-md text-on-surface-variant">
+                    Need technical assistance? 
+                    <a class="text-secondary font-semibold hover:underline" href="#">Contact System Support</a>
+</p>
+</div>
+</div>
+</main>
+<!-- Simple Footer -->
+<footer class="w-full p-stack-md text-center">
+<p class="font-label-md text-label-md text-on-surface-variant">
+            © 2024 Togo Artisan Marketplace Admin Panel. All Rights Reserved.
+        </p>
+<div class="flex justify-center gap-4 mt-2">
+<a class="font-label-md text-label-md text-outline hover:text-secondary transition-colors" href="#">Privacy Policy</a>
+<span class="text-outline-variant">|</span>
+<a class="font-label-md text-label-md text-outline hover:text-secondary transition-colors" href="#">System Status</a>
+</div>
+</footer>
+<script>
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            const passwordIcon = document.getElementById('passwordIcon');
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                passwordIcon.innerText = 'visibility_off';
+            } else {
+                passwordInput.type = 'password';
+                passwordIcon.innerText = 'visibility';
+            }
+        }
+
+        // Form interaction micro-effects
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('button[type="submit"]');
+            const originalContent = btn.innerHTML;
+            btn.innerHTML = `<span class="material-symbols-outlined animate-spin">progress_activity</span> Authenticating...`;
+            btn.disabled = true;
+            btn.classList.add('opacity-80');
+            
+            // Simulating network delay
+            setTimeout(() => {
+                btn.innerHTML = `<span class="material-symbols-outlined">check_circle</span> Success`;
+                btn.classList.remove('bg-primary-container');
+                btn.classList.add('bg-tertiary-container', 'text-on-tertiary-container');
+                // Potential redirect logic would go here
+            }, 1500);
+        });
+    </script>
+</body></html>

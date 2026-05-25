@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Client Profile Detail | Artisan Connect Admin</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;family=Atkinson+Hyperlegible+Next:wght@400;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#705d00",
+                        "on-background": "#091d2e",
+                        "secondary-fixed": "#cce5ff",
+                        "on-secondary": "#ffffff",
+                        "surface-dim": "#c9dcf3",
+                        "on-secondary-fixed-variant": "#004b73",
+                        "on-primary-container": "#94c5ee",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#92ccff",
+                        "on-surface": "#091d2e",
+                        "secondary": "#006397",
+                        "primary-fixed": "#cbe6ff",
+                        "inverse-surface": "#203243",
+                        "inverse-on-surface": "#e8f2ff",
+                        "surface-container-highest": "#d1e4fb",
+                        "surface-container": "#e3efff",
+                        "on-tertiary-fixed": "#221b00",
+                        "on-surface-variant": "#41474e",
+                        "on-error-container": "#93000a",
+                        "inverse-primary": "#9bccf6",
+                        "error": "#ba1a1a",
+                        "on-tertiary-container": "#4c3e00",
+                        "on-secondary-fixed": "#001d31",
+                        "tertiary-fixed": "#ffe174",
+                        "surface-container-low": "#edf4ff",
+                        "surface": "#f7f9ff",
+                        "outline-variant": "#c1c7cf",
+                        "tertiary-fixed-dim": "#e7c433",
+                        "on-error": "#ffffff",
+                        "primary": "#003b5a",
+                        "on-tertiary-fixed-variant": "#554500",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-container": "#004d77",
+                        "background": "#f7f9ff",
+                        "outline": "#72787f",
+                        "surface-variant": "#d1e4fb",
+                        "secondary-container": "#71c0fe",
+                        "surface-tint": "#2f6388",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed-variant": "#0e4b6e",
+                        "on-primary-fixed": "#001e30",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed-dim": "#9bccf6",
+                        "primary-container": "#1a5276",
+                        "tertiary-container": "#caa911",
+                        "surface-container-high": "#d9eaff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter-mobile": "1rem",
+                        "stack-md": "1rem",
+                        "margin-mobile": "1.25rem",
+                        "stack-sm": "0.5rem",
+                        "stack-lg": "2rem",
+                        "touch-target": "48px"
+                    },
+                    "fontFamily": {
+                        "label-lg": ["Atkinson Hyperlegible Next"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "label-md": ["Atkinson Hyperlegible Next"],
+                        "body-lg": ["Atkinson Hyperlegible Next"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "headline-xl": ["Plus Jakarta Sans"],
+                        "body-md": ["Atkinson Hyperlegible Next"]
+                    },
+                    "fontSize": {
+                        "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["22px", {"lineHeight": "28px", "fontWeight": "700"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "headline-xl": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Atkinson Hyperlegible Next', sans-serif; }
+        h1, h2, h3 { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen">
+<!-- Navigation Drawer -->
+<aside class="hidden md:flex h-screen w-72 fixed left-0 top-0 bg-surface-container-low dark:bg-surface-container-lowest border-r border-outline-variant dark:border-outline flex-col gap-stack-sm py-stack-lg z-50">
+<div class="px-6 mb-8">
+<h1 class="font-headline-xl text-headline-xl text-primary">Platform Control</h1>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="text-on-surface-variant hover:bg-surface-container-highest rounded-r-full px-6 py-3 flex items-center gap-3 transition-all" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-lg text-label-lg">Dashboard</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-container-highest rounded-r-full px-6 py-3 flex items-center gap-3 transition-all" href="#">
+<span class="material-symbols-outlined">handyman</span>
+<span class="font-label-lg text-label-lg">Artisans</span>
+</a>
+<a class="bg-secondary-container text-on-secondary-container rounded-r-full font-bold px-6 py-3 flex items-center gap-3" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-lg text-label-lg">Clients</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-container-highest rounded-r-full px-6 py-3 flex items-center gap-3 transition-all" href="#">
+<span class="material-symbols-outlined">report</span>
+<span class="font-label-lg text-label-lg">Moderation</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-container-highest rounded-r-full px-6 py-3 flex items-center gap-3 transition-all" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-label-lg text-label-lg">Transactions</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-container-highest rounded-r-full px-6 py-3 flex items-center gap-3 transition-all" href="#">
+<span class="material-symbols-outlined">campaign</span>
+<span class="font-label-lg text-label-lg">Notifications</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-container-highest rounded-r-full px-6 py-3 flex items-center gap-3 transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-lg text-label-lg">Settings</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content Area -->
+<main class="md:ml-72 flex flex-col min-h-screen">
+<!-- Top App Bar -->
+<header class="w-full top-0 sticky bg-surface dark:bg-surface-container-highest border-b border-outline-variant dark:border-outline z-40 flex justify-between items-center h-16 px-gutter-mobile md:px-stack-lg">
+<div class="flex items-center gap-4">
+<button class="md:hidden p-2 text-primary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h2 class="font-headline-lg text-headline-lg font-bold text-primary dark:text-primary-fixed-dim">Artisan Connect Admin</h2>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex flex-col items-end mr-2">
+<span class="font-label-lg text-label-lg text-on-surface">Admin Profile</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Super Admin</span>
+</div>
+<img alt="Admin Profile" class="w-10 h-10 rounded-full border-2 border-primary-container object-cover" data-alt="A professional studio portrait of a corporate executive in a modern workspace. The lighting is clean and high-key, emphasizing a light mode aesthetic. The background features subtle architectural details of a contemporary office in Lomé. The style is crisp and professional, utilizing the brand's primary blue as a sophisticated accent in the attire." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCzY1viDTR8slUsRbckrQpyC2IcfRDwHyfjiwB4O-Kv1YhW_mZYQgczHtsXcP71ORTK-tb_D31ijnkHp0Z36qrewbJdnHsy_urdu9hhDbZfVW16l6H_F5GzkYd0FGt_i5Rd4U3yAGEAxPHEyxis_WkWWrPkHe1hY0Qes7ur15T5MBYNhbUiAWkeQVgx3Ykyqe3p0ZR4-Oi4m9ii0NdB5a69lKJ9whgAG_Su0t_n1w8xeqpDpxNW9OmKkBhPbx-aP9wGRLIGuWoS99g"/>
+</div>
+</header>
+<!-- Canvas -->
+<section class="p-4 md:p-stack-lg space-y-stack-lg max-w-7xl mx-auto w-full">
+<!-- Breadcrumbs / Back Action -->
+<div class="flex items-center gap-2 text-on-surface-variant">
+<button class="flex items-center gap-2 hover:text-primary transition-colors cursor-pointer group">
+<span class="material-symbols-outlined">arrow_back</span>
+<span class="font-label-lg text-label-lg">Back to Clients</span>
+</button>
+</div>
+<!-- Client Header Section: Bento Grid Hybrid -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-stack-md">
+<!-- Client Profile Summary -->
+<div class="lg:col-span-2 bg-surface-container-lowest border border-outline-variant rounded-xl p-6 flex flex-col md:flex-row gap-6">
+<div class="relative">
+<img alt="Client Avatar" class="w-24 h-24 md:w-32 md:h-32 rounded-xl object-cover border border-outline-variant" data-alt="Close-up portrait of a West African man in his late 30s with a warm and trusting expression, wearing a high-quality tailored white shirt. The background is a soft-focus urban environment in Togo. The visual style is premium and reliable, featuring natural lighting and high-contrast clarity to represent the brand's trustworthy persona." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdkPBElTHInPCuqq25avcq-q85_RJQrDcsN4UUD2NtgxggPqVA17pcWaMph4z1Lvh8BCNARWgv1OCMFCWhvKlXX5WEoW7TwMoXweY34kba8_Bvq8lF9DlBJCQc1bXr-QJJ07ptG9aLVGhC91SakJWNt6jQ4WonUlrM4j9UOV586Szuw-AQTFCoNbKjLfygkTPQrHd720WrHp-JBYWRGiJ2r3yCJL0epX-Fjr0NRWd27DHKELHOofsX-ima_fPTdxKOAG4If78SIVw"/>
+<span class="absolute -bottom-2 -right-2 bg-tertiary-container text-on-tertiary-container px-3 py-1 rounded-full text-[10px] font-bold flex items-center gap-1 shadow-sm uppercase tracking-wider">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">verified</span> Verified
+                        </span>
+</div>
+<div class="flex-grow space-y-2">
+<div class="flex flex-wrap justify-between items-start gap-4">
+<div>
+<h3 class="font-headline-xl text-headline-xl text-on-surface">Koffi Mensah</h3>
+<p class="text-on-surface-variant font-body-md text-body-md">Member since June 15, 2022</p>
+</div>
+<div class="flex gap-2">
+<button class="px-4 py-2 bg-surface-container-high hover:bg-surface-container-highest transition-colors rounded-lg flex items-center gap-2 text-primary font-label-lg text-label-lg">
+<span class="material-symbols-outlined">edit</span> Edit Info
+                                </button>
+<button class="px-4 py-2 bg-primary text-on-primary hover:opacity-90 transition-opacity rounded-lg flex items-center gap-2 font-label-lg text-label-lg">
+<span class="material-symbols-outlined">mail</span> Message
+                                </button>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-outline-variant">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">call</span>
+</div>
+<div>
+<p class="text-[10px] uppercase tracking-widest text-on-surface-variant">Phone</p>
+<p class="font-label-lg text-label-lg text-on-surface">+228 90 12 34 56</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">location_on</span>
+</div>
+<div>
+<p class="text-[10px] uppercase tracking-widest text-on-surface-variant">Location</p>
+<p class="font-label-lg text-label-lg text-on-surface">Lomé, Maritime Region</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Financial Stats Card -->
+<div class="bg-primary-container text-on-primary-container rounded-xl p-6 flex flex-col justify-between shadow-lg relative overflow-hidden">
+<div class="absolute -right-8 -top-8 w-32 h-32 bg-white/10 rounded-full blur-2xl"></div>
+<div>
+<p class="font-label-lg text-label-lg uppercase tracking-widest opacity-80">Total Value Delivered</p>
+<h4 class="text-4xl font-bold mt-2">450.000 <span class="text-xl font-medium">CFA</span></h4>
+</div>
+<div class="mt-4 space-y-2">
+<div class="flex justify-between font-label-md text-label-md">
+<span>Lifetime Bookings</span>
+<span class="font-bold">24 Completed</span>
+</div>
+<div class="w-full bg-white/20 h-2 rounded-full overflow-hidden">
+<div class="bg-secondary-container h-full w-[85%]"></div>
+</div>
+<p class="text-[11px] opacity-70">Client is in the top 5% of marketplace spenders.</p>
+</div>
+</div>
+</div>
+<!-- Management Tools & History Tab Interface -->
+<div class="grid grid-cols-1 lg:grid-cols-4 gap-stack-md">
+<!-- Left Sidebar: Account Management Tools -->
+<div class="lg:col-span-1 space-y-stack-md">
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-5 space-y-4">
+<h4 class="font-label-lg text-label-lg text-on-surface font-bold uppercase tracking-wider">Account Security</h4>
+<div class="space-y-2">
+<button class="w-full flex items-center justify-between p-3 rounded-lg bg-surface-container-highest hover:bg-outline-variant/30 transition-all text-on-surface text-left">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">lock_reset</span>
+<span class="font-label-md text-label-md">Reset Password</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</button>
+<button class="w-full flex items-center justify-between p-3 rounded-lg bg-surface-container-highest hover:bg-outline-variant/30 transition-all text-on-surface text-left">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">verified_user</span>
+<span class="font-label-md text-label-md">2FA Settings</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="bg-error-container/20 border border-error/20 rounded-xl p-5 space-y-4">
+<h4 class="font-label-lg text-label-lg text-error font-bold uppercase tracking-wider">Danger Zone</h4>
+<div class="space-y-2">
+<button class="w-full flex items-center justify-between p-3 rounded-lg bg-error-container text-on-error-container hover:opacity-90 transition-all text-left">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined">block</span>
+<span class="font-label-md text-label-md">Disable Account</span>
+</div>
+</button>
+<button class="w-full flex items-center justify-between p-3 rounded-lg border border-error text-error hover:bg-error/5 transition-all text-left">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined">delete_forever</span>
+<span class="font-label-md text-label-md">Purge Data</span>
+</div>
+</button>
+</div>
+</div>
+<!-- Issues Reported -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 space-y-4">
+<div class="flex justify-between items-center">
+<h4 class="font-label-lg text-label-lg text-on-surface font-bold uppercase tracking-wider">Issues (2)</h4>
+<span class="bg-error px-2 py-0.5 rounded text-[10px] text-white font-bold">ACTIVE</span>
+</div>
+<div class="space-y-3">
+<div class="p-3 bg-surface-container rounded-lg border-l-4 border-error">
+<p class="font-label-md text-label-md text-on-surface">Payment dispute #8821</p>
+<p class="text-[11px] text-on-surface-variant mt-1">Status: Investigation Pending</p>
+</div>
+<div class="p-3 bg-surface-container rounded-lg border-l-4 border-outline">
+<p class="font-label-md text-label-md text-on-surface">No-show claim #7743</p>
+<p class="text-[11px] text-on-surface-variant mt-1">Status: Resolved (Jan 10)</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Main Content: History & Details -->
+<div class="lg:col-span-3 space-y-stack-md">
+<!-- Custom Tab Bar -->
+<div class="flex items-center gap-8 border-b border-outline-variant px-2 overflow-x-auto">
+<button class="pb-3 border-b-2 border-primary text-primary font-bold font-label-lg text-label-lg whitespace-nowrap">Booking History</button>
+<button class="pb-3 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface transition-colors font-label-lg text-label-lg whitespace-nowrap">Reviews Given</button>
+<button class="pb-3 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface transition-colors font-label-lg text-label-lg whitespace-nowrap">Transaction Logs</button>
+<button class="pb-3 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface transition-colors font-label-lg text-label-lg whitespace-nowrap">System Notes</button>
+</div>
+<!-- Booking History Cards: Asymmetric Layout / Detailed List -->
+<div class="space-y-4">
+<!-- History Item 1 -->
+<div class="group bg-surface-container-lowest hover:bg-surface-container transition-colors border border-outline-variant rounded-xl overflow-hidden flex flex-col md:flex-row">
+<div class="md:w-48 h-32 md:h-auto overflow-hidden">
+<img alt="Service Preview" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A clean, professionally finished carpentry project—a modern wooden chair in a bright, minimalist studio. The artisan's workshop is visible in the background, organized and high-contrast. The image emphasizes the quality craftsmanship the platform supports, with warm wood tones against the brand's cool blue context." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnbeNiLpz4IgxaRzkOoLboOEsa3jBs81iLwmn5TZEvUq4weUvo4neM5NtgQchy2apNg-z2hb2Q4Fv5McDtKL6dGDnw31yr0ko12POa9z5sBAqVQMd7kODR94eYNZTf1F7T1J4wNNU9ft4G_c-1q5Q5ZKsW7E1ewyZZ2LRHtovigV1w6c66yqtjhsfjSh74jNlNxNKK_K4lCMQ0MZY-vKlUEyePCxcQm3MzkTTc_s5VtD9_x0PbcrP73r-I_QnzB4NmgKKsfR4Op2Q"/>
+</div>
+<div class="p-5 flex-grow grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+<div class="md:col-span-1">
+<p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest mb-1">Feb 12, 2024</p>
+<h5 class="font-label-lg text-label-lg text-on-surface">Custom Dining Chair Repair</h5>
+<p class="font-body-md text-body-md text-primary font-semibold">with Amadou K.</p>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-1 text-tertiary">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-lg text-label-lg">5.0</span>
+</div>
+<p class="text-on-surface-variant text-[12px] italic">"Excellent work on the legs."</p>
+</div>
+<div class="flex flex-col items-end gap-2">
+<span class="px-3 py-1 bg-secondary-container/30 text-on-secondary-container rounded-full text-[11px] font-bold uppercase">Completed</span>
+<p class="font-label-lg text-label-lg text-on-surface">15,000 CFA</p>
+</div>
+</div>
+<div class="md:w-12 border-t md:border-t-0 md:border-l border-outline-variant flex items-center justify-center py-4 md:py-0">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary group-hover:translate-x-1 transition-all">arrow_forward_ios</span>
+</div>
+</div>
+<!-- History Item 2 -->
+<div class="group bg-surface-container-lowest hover:bg-surface-container transition-colors border border-outline-variant rounded-xl overflow-hidden flex flex-col md:flex-row">
+<div class="md:w-48 h-32 md:h-auto overflow-hidden">
+<img alt="Service Preview" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="An close-up shot of vibrant, traditional Togo fabrics being meticulously cut in a modern tailoring shop. The lighting is focused and warm, highlighting the intricate patterns and textures. The scene reflects professional commerce and cultural pride, presented with a clean, light-mode digital aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2143XN_jQ1xUI6V9cu33uky1Ota11ggDwwiFAYYIKkZ5xUuKPYDaM4LkZKi_FZi4eCnQuXHX2pStO2MArgvpR6gp0kknFP3r6qEH-cJkZVN8aR2CnsqtARa8VGVUrM8AdeIdi70y6IMUCcbbwvGh1OIlwRbx7er3ehgttmYar5pocA3If8tOKmJuCQ3837Y085p_gmorFFyV6AGZ_BqOB3DgSMbDy7ZLjlkQDYIdORkMzyvohyS0C0qh-32I4F9_hBHwv8b8EV3c"/>
+</div>
+<div class="p-5 flex-grow grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+<div class="md:col-span-1">
+<p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest mb-1">Jan 28, 2024</p>
+<h5 class="font-label-lg text-label-lg text-on-surface">Modern Agbada Tailoring</h5>
+<p class="font-body-md text-body-md text-primary font-semibold">with Sika's Atelier</p>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-1 text-tertiary">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-lg text-label-lg">4.8</span>
+</div>
+<p class="text-on-surface-variant text-[12px] italic">"Beautiful fabric choice."</p>
+</div>
+<div class="flex flex-col items-end gap-2">
+<span class="px-3 py-1 bg-secondary-container/30 text-on-secondary-container rounded-full text-[11px] font-bold uppercase">Completed</span>
+<p class="font-label-lg text-label-lg text-on-surface">45,000 CFA</p>
+</div>
+</div>
+<div class="md:w-12 border-t md:border-t-0 md:border-l border-outline-variant flex items-center justify-center py-4 md:py-0">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary group-hover:translate-x-1 transition-all">arrow_forward_ios</span>
+</div>
+</div>
+<!-- History Item 3 - Pending Payment -->
+<div class="group bg-surface-container-lowest hover:bg-surface-container transition-colors border border-outline-variant rounded-xl overflow-hidden flex flex-col md:flex-row">
+<div class="md:w-48 h-32 md:h-auto overflow-hidden bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant opacity-20">plumbing</span>
+</div>
+<div class="p-5 flex-grow grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+<div class="md:col-span-1">
+<p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest mb-1">Feb 15, 2024</p>
+<h5 class="font-label-lg text-label-lg text-on-surface">Emergency Pipe Repair</h5>
+<p class="font-body-md text-body-md text-primary font-semibold">with Paul V.</p>
+</div>
+<div class="flex flex-col gap-1">
+<p class="text-error font-bold text-[12px] flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">warning</span> Disputed
+                                    </p>
+<p class="text-on-surface-variant text-[12px]">Payment verification failed</p>
+</div>
+<div class="flex flex-col items-end gap-2">
+<span class="px-3 py-1 bg-error-container text-on-error-container rounded-full text-[11px] font-bold uppercase">On Hold</span>
+<p class="font-label-lg text-label-lg text-on-surface">8,500 CFA</p>
+</div>
+</div>
+<div class="md:w-12 border-t md:border-t-0 md:border-l border-outline-variant flex items-center justify-center py-4 md:py-0">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary group-hover:translate-x-1 transition-all">arrow_forward_ios</span>
+</div>
+</div>
+</div>
+<!-- Pagination -->
+<div class="flex justify-center items-center gap-2 py-4">
+<button class="w-10 h-10 rounded-lg border border-outline-variant flex items-center justify-center hover:bg-surface-container transition-colors disabled:opacity-30" disabled="">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-10 h-10 rounded-lg bg-primary text-on-primary font-bold font-label-lg text-label-lg">1</button>
+<button class="w-10 h-10 rounded-lg border border-outline-variant flex items-center justify-center hover:bg-surface-container transition-colors font-label-lg text-label-lg">2</button>
+<button class="w-10 h-10 rounded-lg border border-outline-variant flex items-center justify-center hover:bg-surface-container transition-colors font-label-lg text-label-lg">3</button>
+<button class="w-10 h-10 rounded-lg border border-outline-variant flex items-center justify-center hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="w-full bottom-0 border-t border-outline-variant bg-surface-container-lowest dark:bg-surface-container-low flex flex-col md:flex-row justify-between items-center p-stack-md mt-auto">
+<div class="mb-4 md:mb-0">
+<span class="font-label-lg text-label-lg font-semibold text-primary">Artisan Connect Admin</span>
+<p class="font-label-md text-label-md text-on-surface-variant">© 2024 Togo Artisan Marketplace Admin Panel. All Rights Reserved.</p>
+</div>
+<div class="flex gap-6">
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-md text-label-md" href="#">Support Hub</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-md text-label-md" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-md text-label-md" href="#">System Status</a>
+</div>
+</footer>
+</main>
+<!-- Success Modal (Hidden by default, for 'Reset Password' interaction example) -->
+<div class="fixed inset-0 bg-on-background/40 backdrop-blur-sm z-[60] flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300" id="modal-backdrop">
+<div class="bg-surface-container-lowest rounded-2xl p-8 max-w-sm w-full shadow-2xl border border-outline-variant text-center space-y-4 scale-95 transition-transform duration-300" id="modal-content">
+<div class="w-20 h-20 bg-primary-container rounded-full flex items-center justify-center mx-auto mb-6">
+<span class="material-symbols-outlined text-4xl text-on-primary-container">mail</span>
+</div>
+<h4 class="font-headline-lg text-headline-lg text-on-surface">Instructions Sent</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Password reset instructions have been sent to <strong>koffi.m@email.tg</strong>.</p>
+<button class="w-full py-3 bg-primary text-on-primary rounded-xl font-bold font-label-lg text-label-lg mt-4 active:scale-95 transition-transform" onclick="closeModal()">Done</button>
+</div>
+</div>
+<script>
+        function openModal() {
+            const backdrop = document.getElementById('modal-backdrop');
+            const content = document.getElementById('modal-content');
+            backdrop.classList.remove('opacity-0', 'pointer-events-none');
+            content.classList.remove('scale-95');
+        }
+
+        function closeModal() {
+            const backdrop = document.getElementById('modal-backdrop');
+            const content = document.getElementById('modal-content');
+            backdrop.classList.add('opacity-0', 'pointer-events-none');
+            content.classList.add('scale-95');
+        }
+
+        // Add event listener to Reset Password button
+        document.querySelectorAll('button').forEach(btn => {
+            if (btn.innerText.includes('Reset Password')) {
+                btn.addEventListener('click', openModal);
+            }
+        });
+    </script>
+</body></html>

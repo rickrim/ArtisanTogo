@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Artisan Connect Admin - Platform Configuration</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary": "#705d00",
+                      "on-background": "#091d2e",
+                      "secondary-fixed": "#cce5ff",
+                      "on-secondary": "#ffffff",
+                      "surface-dim": "#c9dcf3",
+                      "on-secondary-fixed-variant": "#004b73",
+                      "on-primary-container": "#94c5ee",
+                      "error-container": "#ffdad6",
+                      "secondary-fixed-dim": "#92ccff",
+                      "on-surface": "#091d2e",
+                      "secondary": "#006397",
+                      "primary-fixed": "#cbe6ff",
+                      "inverse-surface": "#203243",
+                      "inverse-on-surface": "#e8f2ff",
+                      "surface-container-highest": "#d1e4fb",
+                      "surface-container": "#e3efff",
+                      "on-tertiary-fixed": "#221b00",
+                      "on-surface-variant": "#41474e",
+                      "on-error-container": "#93000a",
+                      "inverse-primary": "#9bccf6",
+                      "error": "#ba1a1a",
+                      "on-tertiary-container": "#4c3e00",
+                      "on-secondary-fixed": "#001d31",
+                      "tertiary-fixed": "#ffe174",
+                      "surface-container-low": "#edf4ff",
+                      "surface": "#f7f9ff",
+                      "outline-variant": "#c1c7cf",
+                      "tertiary-fixed-dim": "#e7c433",
+                      "on-error": "#ffffff",
+                      "primary": "#003b5a",
+                      "on-tertiary-fixed-variant": "#554500",
+                      "on-tertiary": "#ffffff",
+                      "on-secondary-container": "#004d77",
+                      "background": "#f7f9ff",
+                      "outline": "#72787f",
+                      "surface-variant": "#d1e4fb",
+                      "secondary-container": "#71c0fe",
+                      "surface-tint": "#2f6388",
+                      "on-primary": "#ffffff",
+                      "on-primary-fixed-variant": "#0e4b6e",
+                      "on-primary-fixed": "#001e30",
+                      "surface-container-lowest": "#ffffff",
+                      "primary-fixed-dim": "#9bccf6",
+                      "primary-container": "#1a5276",
+                      "tertiary-container": "#caa911",
+                      "surface-container-high": "#d9eaff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter-mobile": "1rem",
+                      "stack-md": "1rem",
+                      "margin-mobile": "1.25rem",
+                      "stack-sm": "0.5rem",
+                      "stack-lg": "2rem",
+                      "touch-target": "48px"
+              },
+              "fontFamily": {
+                      "label-lg": ["Atkinson Hyperlegible Next"],
+                      "headline-lg-mobile": ["Plus Jakarta Sans"],
+                      "label-md": ["Atkinson Hyperlegible Next"],
+                      "body-lg": ["Atkinson Hyperlegible Next"],
+                      "headline-lg": ["Plus Jakarta Sans"],
+                      "headline-xl": ["Plus Jakarta Sans"],
+                      "body-md": ["Atkinson Hyperlegible Next"]
+              },
+              "fontSize": {
+                      "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["22px", {"lineHeight": "28px", "fontWeight": "700"}],
+                      "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                      "headline-xl": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        body { font-family: 'Atkinson Hyperlegible Next', sans-serif; }
+        h1, h2, h3 { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky z-50 bg-surface border-b border-outline-variant flex justify-between items-center h-16 px-gutter-mobile md:px-stack-lg">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-primary cursor-pointer active:scale-95 md:hidden">menu</button>
+<span class="font-headline-lg text-headline-lg font-bold text-primary">Artisan Connect Admin</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex gap-4">
+<span class="text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-low transition-colors px-3 py-2 rounded cursor-pointer">Support Hub</span>
+<span class="text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-low transition-colors px-3 py-2 rounded cursor-pointer">System Status</span>
+</div>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container cursor-pointer active:scale-95">
+<img alt="Admin Profile" class="w-full h-full object-cover" data-alt="A professional studio portrait of a confident male administrator in a clean office environment. The lighting is bright and modern, creating a trustworthy and competent professional aesthetic. He is wearing a minimalist dark navy blazer, contrasting with the soft, high-key white background. The image is crisp and detailed, reflecting high-end corporate photography standards." src="https://lh3.googleusercontent.com/aida-public/AB6AXuALOEbHVYzyJOhBtcgrA3JkvgZtPNqVh_VV40SirfnrwOzm2AUbBe-6okbWrfXQX1McuqMa8MwaNMSBnNLZ308dG_oCeItil1Zr2gam4WcTjG4Gz3Ar0JhOEJ5kM30lIRs_HK_8MHN5v0clG8zUEd-mLNOGZdk5b8mYS4jNfUMfLXcfTYjSUs5DP5GJ2iGtYWV05crqoNY2A-jUWHy1KinNicOic118YouFVMxgAbsx7pJnmZj7a5Y8gWUoLyLfOOStrm8uLCN0Ia4"/>
+</div>
+</div>
+</header>
+<div class="flex">
+<!-- NavigationDrawer -->
+<nav class="hidden md:flex h-screen w-72 fixed left-0 top-0 bg-surface-container-low border-r border-outline-variant flex flex-col gap-stack-sm py-stack-lg z-40">
+<div class="px-6 mb-8">
+<span class="font-headline-xl text-headline-xl text-primary">Platform Control</span>
+</div>
+<div class="flex flex-col gap-1 pr-4">
+<a class="text-on-surface-variant hover:bg-surface-container-highest rounded-r-full px-6 py-3 flex items-center gap-4 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-lg text-label-lg">Dashboard</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-container-highest rounded-r-full px-6 py-3 flex items-center gap-4 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">handyman</span>
+<span class="font-label-lg text-label-lg">Artisans</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-container-highest rounded-r-full px-6 py-3 flex items-center gap-4 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-lg text-label-lg">Clients</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-container-highest rounded-r-full px-6 py-3 flex items-center gap-4 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">report</span>
+<span class="font-label-lg text-label-lg">Moderation</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-container-highest rounded-r-full px-6 py-3 flex items-center gap-4 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-label-lg text-label-lg">Transactions</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-container-highest rounded-r-full px-6 py-3 flex items-center gap-4 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">campaign</span>
+<span class="font-label-lg text-label-lg">Notifications</span>
+</a>
+<a class="bg-secondary-container text-on-secondary-container rounded-r-full font-bold px-6 py-3 flex items-center gap-4 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="font-label-lg text-label-lg">Settings</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 ml-0 md:ml-72 min-h-screen p-gutter-mobile md:p-stack-lg">
+<!-- Page Header -->
+<div class="mb-stack-lg">
+<h1 class="font-headline-xl text-headline-xl text-primary mb-2">Platform Configuration</h1>
+<p class="text-on-surface-variant font-body-md text-body-md">Manage global system variables and administrative profile settings.</p>
+</div>
+<!-- Configuration Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-stack-lg">
+<!-- Left Column: Global Financials & Geo (Bento Style) -->
+<div class="lg:col-span-8 flex flex-col gap-stack-lg">
+<!-- Global Financial Variables Card -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6">
+<div class="flex items-center gap-3 mb-6">
+<div class="p-3 bg-primary-container text-on-primary-container rounded-lg">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-primary">Financial Parameters</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-md">
+<div class="flex flex-col gap-2">
+<label class="font-label-lg text-label-lg text-on-surface">Commission Percentage (%)</label>
+<div class="relative">
+<input class="w-full h-14 bg-surface rounded-lg border border-outline px-4 font-body-md focus:border-2 focus:border-primary focus:ring-0 transition-all" placeholder="e.g. 15" type="number" value="15"/>
+<span class="absolute right-4 top-4 text-on-surface-variant">%</span>
+</div>
+<p class="text-label-md text-on-surface-variant">The percentage taken from each completed booking.</p>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-lg text-label-lg text-on-surface">Minimum Payout Amount (CFA)</label>
+<div class="relative">
+<input class="w-full h-14 bg-surface rounded-lg border border-outline px-4 font-body-md focus:border-2 focus:border-primary focus:ring-0 transition-all" placeholder="e.g. 5000" type="number" value="5000"/>
+<span class="absolute right-4 top-4 text-on-surface-variant">CFA</span>
+</div>
+<p class="text-label-md text-on-surface-variant">Minimum balance required for artisans to request a payout.</p>
+</div>
+</div>
+<div class="mt-6 flex justify-end">
+<button class="bg-primary text-on-primary px-8 h-touch-target rounded-full font-label-lg transition-transform active:scale-95 hover:shadow-lg">Update Financials</button>
+</div>
+</section>
+<!-- Bento Grid Row: Geo & Categories -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-lg">
+<!-- Supported Cities -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 flex flex-col">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">location_on</span>
+<h3 class="font-label-lg text-label-lg uppercase tracking-wider text-on-surface-variant">Supported Cities</h3>
+</div>
+<button class="material-symbols-outlined text-primary cursor-pointer hover:bg-surface-container-high rounded-full p-1 transition-colors">add</button>
+</div>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="bg-secondary-fixed text-on-secondary-fixed-variant px-3 py-2 rounded-lg font-label-md flex items-center gap-2">Lomé <span class="material-symbols-outlined text-[16px] cursor-pointer">close</span></span>
+<span class="bg-secondary-fixed text-on-secondary-fixed-variant px-3 py-2 rounded-lg font-label-md flex items-center gap-2">Sokodé <span class="material-symbols-outlined text-[16px] cursor-pointer">close</span></span>
+<span class="bg-secondary-fixed text-on-secondary-fixed-variant px-3 py-2 rounded-lg font-label-md flex items-center gap-2">Kara <span class="material-symbols-outlined text-[16px] cursor-pointer">close</span></span>
+<span class="bg-secondary-fixed text-on-secondary-fixed-variant px-3 py-2 rounded-lg font-label-md flex items-center gap-2">Atakpamé <span class="material-symbols-outlined text-[16px] cursor-pointer">close</span></span>
+</div>
+<div class="mt-auto">
+<p class="text-label-md text-on-surface-variant italic mb-4">Current operating regions in Togo.</p>
+<button class="w-full h-12 border-2 border-primary text-primary font-label-lg rounded-lg hover:bg-primary-fixed transition-colors">Manage Map Data</button>
+</div>
+</section>
+<!-- Service Categories -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 flex flex-col">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">category</span>
+<h3 class="font-label-lg text-label-lg uppercase tracking-wider text-on-surface-variant">Service Categories</h3>
+</div>
+<button class="material-symbols-outlined text-primary cursor-pointer hover:bg-surface-container-high rounded-full p-1 transition-colors">edit</button>
+</div>
+<ul class="space-y-3 mb-6">
+<li class="flex items-center justify-between p-3 bg-surface rounded-lg border border-outline-variant">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">carpenter</span>
+<span class="font-body-md text-body-md">Carpentry</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</li>
+<li class="flex items-center justify-between p-3 bg-surface rounded-lg border border-outline-variant">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">flatware</span>
+<span class="font-body-md text-body-md">Tailoring</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</li>
+<li class="flex items-center justify-between p-3 bg-surface rounded-lg border border-outline-variant">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">electric_bolt</span>
+<span class="font-body-md text-body-md">Electrical</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</li>
+</ul>
+<div class="mt-auto">
+<button class="w-full h-12 bg-primary-container text-on-primary-container font-label-lg rounded-lg hover:brightness-110 transition-all">Add Category</button>
+</div>
+</section>
+</div>
+</div>
+<!-- Right Column: Admin Profile Management -->
+<div class="lg:col-span-4">
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 sticky top-24">
+<div class="flex flex-col items-center mb-8">
+<div class="relative mb-4 group">
+<div class="w-32 h-32 rounded-full overflow-hidden border-4 border-surface-container-highest shadow-md">
+<img alt="Admin Avatar" class="w-full h-full object-cover" data-alt="A detailed, close-up studio portrait of a male tech professional with a warm expression. He is positioned in a modern workspace with soft, ambient lighting. The background features blurred architectural elements in a high-key light mode style. The image has a professional, high-end commercial feel with a focus on trust and accessibility, utilizing a clean and corporate color palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCgFCU1tep3cFK_cIShnmjB-AhfO5cRlYPT9Uap_w5g-rrmd9sArYyLJSmetCJbMrCpQq_vJUp16-YFZlPQIqPZqZmyEq7YqgMi0ZT4q7KbgH64yUFnx_Tyfdq8ad3COgmj2QXeUBWRiGOTqkMN_rXLdoRJ5EDDFkqhp7-ffH3xbbMre6qCFV4ns6YRdpgJO_bobo80MRloNz4y1iYVpQFHJ4q22LBDTjNh-UwIfoH9HAYFzxMEN7ab4SzDLcqxZ-oqPWWnKvMrgFo"/>
+</div>
+<button class="absolute bottom-0 right-0 bg-primary text-on-primary w-10 h-10 rounded-full flex items-center justify-center border-4 border-surface-container-lowest shadow-lg active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[20px]">photo_camera</span>
+</button>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface text-center">Kodjo Mensah</h2>
+<p class="text-on-surface-variant font-label-md text-label-md">Super Administrator</p>
+</div>
+<div class="space-y-6">
+<div class="flex flex-col gap-2">
+<label class="font-label-lg text-label-lg text-on-surface">Email Address</label>
+<input class="w-full h-14 bg-surface rounded-lg border border-outline px-4 font-body-md focus:border-2 focus:border-primary focus:ring-0" readonly="" type="email" value="k.mensah@artisanconnect.tg"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-lg text-label-lg text-on-surface">Security Level</label>
+<div class="flex items-center gap-3 p-4 bg-tertiary-fixed text-on-tertiary-fixed rounded-lg border border-tertiary-container">
+<span class="material-symbols-outlined">verified_user</span>
+<span class="font-label-lg text-label-lg font-bold">L3 Global Access</span>
+</div>
+</div>
+<hr class="border-outline-variant"/>
+<div class="flex flex-col gap-3">
+<button class="w-full flex items-center justify-between p-3 rounded-lg hover:bg-surface-container-low transition-colors text-on-surface">
+<span class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary">lock_reset</span>
+<span class="font-label-lg text-label-lg">Change Password</span>
+</span>
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+<button class="w-full flex items-center justify-between p-3 rounded-lg hover:bg-surface-container-low transition-colors text-on-surface">
+<span class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary">phonelink_lock</span>
+<span class="font-label-lg text-label-lg">2FA Settings</span>
+</span>
+<span class="bg-primary-container text-on-primary-container px-2 py-0.5 rounded text-[10px] uppercase font-bold">Active</span>
+</button>
+</div>
+<button class="w-full h-touch-target bg-primary text-on-primary rounded-full font-label-lg active:scale-95 transition-transform mt-4">Save Profile Changes</button>
+</div>
+</section>
+</div>
+</div>
+</main>
+</div>
+<!-- Footer -->
+<footer class="w-full bottom-0 bg-surface-container-lowest border-t border-outline-variant flex flex-col md:flex-row justify-between items-center p-stack-md ml-0 md:ml-72 relative z-10">
+<div class="text-on-surface-variant font-label-md text-label-md mb-4 md:mb-0">
+            © 2024 Togo Artisan Marketplace Admin Panel. All Rights Reserved.
+        </div>
+<div class="flex gap-stack-md">
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors cursor-pointer" href="#">Support Hub</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors cursor-pointer" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors cursor-pointer" href="#">System Status</a>
+</div>
+</footer>
+<script>
+        // Micro-interactions for form fields
+        const inputs = document.querySelectorAll('input');
+        inputs.forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.closest('section').style.boxShadow = '0 4px 20px -5px rgba(0, 59, 90, 0.1)';
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.closest('section').style.boxShadow = 'none';
+            });
+        });
+
+        // Toggle logic for mobile menu (simple implementation)
+        const menuBtn = document.querySelector('header .material-symbols-outlined');
+        menuBtn.addEventListener('click', () => {
+            alert('Navigation drawer would open/close here in a full app implementation.');
+        });
+    </script>
+</body></html>

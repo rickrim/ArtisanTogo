@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Paramètres - ArtisanTogo</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Atkinson+Hyperlegible+Next:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-fixed-dim": "#92ccff",
+                    "outline-variant": "#c1c7cf",
+                    "primary-fixed": "#cbe6ff",
+                    "on-primary-container": "#94c5ee",
+                    "on-tertiary-container": "#4c3e00",
+                    "secondary-container": "#71c0fe",
+                    "primary-fixed-dim": "#9bccf6",
+                    "secondary-fixed": "#cce5ff",
+                    "surface-tint": "#2f6388",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed-variant": "#004b73",
+                    "surface-container-low": "#edf4ff",
+                    "on-secondary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "tertiary-fixed-dim": "#e7c433",
+                    "on-error-container": "#93000a",
+                    "on-background": "#091d2e",
+                    "tertiary": "#705d00",
+                    "surface-container-high": "#d9eaff",
+                    "tertiary-fixed": "#ffe174",
+                    "surface-container": "#e3efff",
+                    "on-primary-fixed-variant": "#0e4b6e",
+                    "on-surface": "#091d2e",
+                    "on-primary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "on-tertiary-fixed-variant": "#554500",
+                    "on-surface-variant": "#41474e",
+                    "outline": "#72787f",
+                    "inverse-surface": "#203243",
+                    "background": "#f7f9ff",
+                    "secondary": "#006397",
+                    "on-primary-fixed": "#001e30",
+                    "primary": "#003b5a",
+                    "inverse-on-surface": "#e8f2ff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-error": "#ffffff",
+                    "on-tertiary-fixed": "#221b00",
+                    "surface-dim": "#c9dcf3",
+                    "on-secondary-container": "#004d77",
+                    "surface-variant": "#d1e4fb",
+                    "tertiary-container": "#caa911",
+                    "surface-bright": "#f7f9ff",
+                    "primary-container": "#1a5276",
+                    "on-secondary-fixed": "#001d31",
+                    "inverse-primary": "#9bccf6",
+                    "surface": "#f7f9ff",
+                    "surface-container-highest": "#d1e4fb"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter-mobile": "1rem",
+                    "stack-md": "1rem",
+                    "stack-lg": "2rem",
+                    "touch-target": "48px",
+                    "margin-mobile": "1.25rem",
+                    "stack-sm": "0.5rem"
+            },
+            "fontFamily": {
+                    "label-lg": ["Atkinson Hyperlegible Next"],
+                    "body-md": ["Atkinson Hyperlegible Next"],
+                    "body-lg": ["Atkinson Hyperlegible Next"],
+                    "label-md": ["Atkinson Hyperlegible Next"],
+                    "headline-xl": ["Plus Jakarta Sans"],
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                    "headline-xl": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["22px", {"lineHeight": "28px", "fontWeight": "700"}],
+                    "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #f7f9ff;
+            color: #091d2e;
+        }
+        .safe-bottom {
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-on-surface">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface border-b border-outline-variant flex justify-between items-center px-margin-mobile h-touch-target">
+<div class="flex items-center gap-stack-sm">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high active:scale-95 duration-200">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary">Paramètres</h1>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high active:scale-95 duration-200">
+<span class="material-symbols-outlined text-primary">notifications</span>
+</button>
+</header>
+<main class="pt-20 pb-32 px-margin-mobile max-w-2xl mx-auto">
+<!-- Profile Header Quick Glance -->
+<section class="mb-stack-lg bg-surface-container rounded-xl p-4 flex items-center gap-4 border border-outline-variant">
+<img alt="Koffi Mensah" class="w-16 h-16 rounded-full object-cover border-2 border-primary" data-alt="A professional close-up portrait of a West African man with a friendly expression, set against a warm, soft-focus workshop background. The lighting is natural and bright, emphasizing a light-mode aesthetic. The composition is clean and modern, following a professional corporate marketplace style with high contrast and sharp details." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAg7bYX-LhIW6uhvb4XXb_NNEie4vxfbc9TLsD5vWV2UQU_cbiIqV9w7v7cRneeWrgFqPLnckwUzz9uL2Y0OBIIc2acGprIwi5Y63IrYz4OUAJ_WjOeAMvIs0r0x66TjHhi3S6PN3d5OmvVWZN7ucEOVzPvTH138Qr5q0ojDlqI3W1gpzw6VVBwwOCBYd_DNwTU5WattvwgPUdntENQzdUQv0Cm6odnVcp7VGuUxluCrQfhxhtClYdkszxEc3evAh2sBSCNXRw5KGM"/>
+<div class="flex-1">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Koffi Mensah</h2>
+<p class="font-body-md text-on-surface-variant">Menuisier Professionnel • Lomé</p>
+</div>
+<button class="text-primary font-label-lg flex items-center gap-1 active:scale-95 duration-200">
+                Modifier
+            </button>
+</section>
+<!-- Account Settings Group -->
+<div class="space-y-stack-md">
+<h3 class="text-primary font-label-lg uppercase tracking-wider px-1">Compte et Sécurité</h3>
+<div class="bg-surface rounded-xl border border-outline-variant overflow-hidden">
+<button class="w-full flex items-center gap-4 p-4 hover:bg-surface-container-high transition-colors active:scale-[0.98] duration-150">
+<span class="material-symbols-outlined text-secondary">person</span>
+<div class="flex-1 text-left">
+<p class="font-label-lg text-on-surface">Informations personnelles</p>
+<p class="text-label-md text-on-surface-variant">Nom, email, numéro de téléphone</p>
+</div>
+<span class="material-symbols-outlined text-outline-variant">chevron_right</span>
+</button>
+<div class="h-px bg-outline-variant mx-4"></div>
+<button class="w-full flex items-center gap-4 p-4 hover:bg-surface-container-high transition-colors active:scale-[0.98] duration-150">
+<span class="material-symbols-outlined text-secondary">lock</span>
+<div class="flex-1 text-left">
+<p class="font-label-lg text-on-surface">Mot de passe</p>
+<p class="text-label-md text-on-surface-variant">Dernière modification il y a 3 mois</p>
+</div>
+<span class="material-symbols-outlined text-outline-variant">chevron_right</span>
+</button>
+<div class="h-px bg-outline-variant mx-4"></div>
+<button class="w-full flex items-center gap-4 p-4 hover:bg-surface-container-high transition-colors active:scale-[0.98] duration-150">
+<span class="material-symbols-outlined text-secondary">security</span>
+<div class="flex-1 text-left">
+<p class="font-label-lg text-on-surface">Vérification en deux étapes</p>
+<p class="text-label-md text-tertiary font-bold">Activé</p>
+</div>
+<span class="material-symbols-outlined text-outline-variant">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Preferences Group -->
+<div class="mt-stack-lg space-y-stack-md">
+<h3 class="text-primary font-label-lg uppercase tracking-wider px-1">Préférences</h3>
+<div class="bg-surface rounded-xl border border-outline-variant overflow-hidden">
+<div class="flex items-center justify-between p-4">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-secondary">notifications_active</span>
+<div>
+<p class="font-label-lg text-on-surface">Notifications Push</p>
+<p class="text-label-md text-on-surface-variant">Missions, messages et alertes</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="h-px bg-outline-variant mx-4"></div>
+<button class="w-full flex items-center gap-4 p-4 hover:bg-surface-container-high transition-colors active:scale-[0.98] duration-150">
+<span class="material-symbols-outlined text-secondary">translate</span>
+<div class="flex-1 text-left">
+<p class="font-label-lg text-on-surface">Langue de l'application</p>
+<p class="text-label-md text-on-surface-variant">Français (Togo)</p>
+</div>
+<span class="material-symbols-outlined text-outline-variant">chevron_right</span>
+</button>
+<div class="h-px bg-outline-variant mx-4"></div>
+<div class="flex items-center justify-between p-4">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-secondary">dark_mode</span>
+<div>
+<p class="font-label-lg text-on-surface">Mode Sombre</p>
+<p class="text-label-md text-on-surface-variant">Adapter à l'appareil</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+</div>
+<!-- Support & Legal Group -->
+<div class="mt-stack-lg space-y-stack-md">
+<h3 class="text-primary font-label-lg uppercase tracking-wider px-1">Support</h3>
+<div class="bg-surface rounded-xl border border-outline-variant overflow-hidden">
+<button class="w-full flex items-center gap-4 p-4 hover:bg-surface-container-high transition-colors active:scale-[0.98] duration-150">
+<span class="material-symbols-outlined text-secondary">help</span>
+<div class="flex-1 text-left">
+<p class="font-label-lg text-on-surface">Centre d'aide</p>
+<p class="text-label-md text-on-surface-variant">FAQ et guides d'utilisation</p>
+</div>
+<span class="material-symbols-outlined text-outline-variant">open_in_new</span>
+</button>
+<div class="h-px bg-outline-variant mx-4"></div>
+<button class="w-full flex items-center gap-4 p-4 hover:bg-surface-container-high transition-colors active:scale-[0.98] duration-150">
+<span class="material-symbols-outlined text-secondary">description</span>
+<div class="flex-1 text-left">
+<p class="font-label-lg text-on-surface">Conditions d'utilisation</p>
+</div>
+<span class="material-symbols-outlined text-outline-variant">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Logout Action -->
+<div class="mt-12 mb-8">
+<button class="w-full h-touch-target flex items-center justify-center gap-2 bg-error-container text-on-error-container rounded-xl font-label-lg active:scale-95 transition-transform">
+<span class="material-symbols-outlined">logout</span>
+                Déconnexion
+            </button>
+<p class="text-center text-label-md text-on-surface-variant mt-4">Version 2.4.1 (Build 108)</p>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 bg-surface border-t border-outline-variant flex justify-around items-center h-16 pb-safe px-2">
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors active:scale-90 duration-200">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md text-label-md">Accueil</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors active:scale-90 duration-200">
+<span class="material-symbols-outlined">search</span>
+<span class="font-label-md text-label-md">Recherche</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors active:scale-90 duration-200">
+<span class="material-symbols-outlined">handyman</span>
+<span class="font-label-md text-label-md">Missions</span>
+</button>
+<button class="flex flex-col items-center justify-center text-secondary font-bold hover:bg-surface-container-high transition-colors active:scale-90 duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-label-md text-label-md">Profil</span>
+</button>
+</nav>
+<script>
+        // Simple toggle interaction logic for UI demonstration
+        document.querySelectorAll('input[type="checkbox"]').forEach(toggle => {
+            toggle.addEventListener('change', (e) => {
+                // Potential for adding haptic feedback or local storage persistence here
+                console.log('Setting updated:', e.target.checked);
+            });
+        });
+
+        // Simple feedback for button clicks
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', () => {
+                if (btn.innerText.includes('Déconnexion')) {
+                    if (confirm('Êtes-vous sûr de vouloir vous déconnecter ?')) {
+                        console.log('Logging out...');
+                    }
+                }
+            });
+        });
+    </script>
+</body></html>

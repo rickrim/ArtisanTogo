@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .empty-state-gradient {
+            background: radial-gradient(circle at center, var(--surface-container-low) 0%, transparent 70%);
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-fixed-dim": "#92ccff",
+                    "outline-variant": "#c1c7cf",
+                    "primary-fixed": "#cbe6ff",
+                    "on-primary-container": "#94c5ee",
+                    "on-tertiary-container": "#4c3e00",
+                    "secondary-container": "#71c0fe",
+                    "primary-fixed-dim": "#9bccf6",
+                    "secondary-fixed": "#cce5ff",
+                    "surface-tint": "#2f6388",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed-variant": "#004b73",
+                    "surface-container-low": "#edf4ff",
+                    "on-secondary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "tertiary-fixed-dim": "#e7c433",
+                    "on-error-container": "#93000a",
+                    "on-background": "#091d2e",
+                    "tertiary": "#705d00",
+                    "surface-container-high": "#d9eaff",
+                    "tertiary-fixed": "#ffe174",
+                    "surface-container": "#e3efff",
+                    "on-primary-fixed-variant": "#0e4b6e",
+                    "on-surface": "#091d2e",
+                    "on-primary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "on-tertiary-fixed-variant": "#554500",
+                    "on-surface-variant": "#41474e",
+                    "outline": "#72787f",
+                    "inverse-surface": "#203243",
+                    "background": "#f7f9ff",
+                    "secondary": "#006397",
+                    "on-primary-fixed": "#001e30",
+                    "primary": "#003b5a",
+                    "inverse-on-surface": "#e8f2ff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-error": "#ffffff",
+                    "on-tertiary-fixed": "#221b00",
+                    "surface-dim": "#c9dcf3",
+                    "on-secondary-container": "#004d77",
+                    "surface-variant": "#d1e4fb",
+                    "tertiary-container": "#caa911",
+                    "surface-bright": "#f7f9ff",
+                    "primary-container": "#1a5276",
+                    "on-secondary-fixed": "#001d31",
+                    "inverse-primary": "#9bccf6",
+                    "surface": "#f7f9ff",
+                    "surface-container-highest": "#d1e4fb"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter-mobile": "1rem",
+                    "stack-md": "1rem",
+                    "stack-lg": "2rem",
+                    "touch-target": "48px",
+                    "margin-mobile": "1.25rem",
+                    "stack-sm": "0.5rem"
+            },
+            "fontFamily": {
+                    "label-lg": ["Atkinson Hyperlegible Next"],
+                    "body-md": ["Atkinson Hyperlegible Next"],
+                    "body-lg": ["Atkinson Hyperlegible Next"],
+                    "label-md": ["Atkinson Hyperlegible Next"],
+                    "headline-xl": ["Plus Jakarta Sans"],
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                    "headline-xl": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["22px", {"lineHeight": "28px", "fontWeight": "700"}],
+                    "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md text-body-md">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface dark:bg-surface-container-low border-b border-outline-variant dark:border-outline flex justify-between items-center px-margin-mobile h-touch-target">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-primary dark:text-primary-fixed-dim hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors active:scale-95 duration-200 p-2 rounded-full" data-icon="menu">menu</button>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary dark:text-primary-fixed-dim">ArtisanTogo</h1>
+</div>
+<div class="flex items-center">
+<button class="material-symbols-outlined text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors active:scale-95 duration-200 p-2 rounded-full" data-icon="notifications">notifications</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex flex-col items-center justify-center px-margin-mobile pt-touch-target pb-16">
+<div class="max-w-md w-full text-center flex flex-col items-center">
+<!-- Illustration Area -->
+<div class="relative w-full aspect-square flex items-center justify-center mb-stack-lg">
+<div class="absolute inset-0 bg-surface-container-low rounded-full scale-75 opacity-50 blur-2xl"></div>
+<div class="relative z-10 flex flex-col items-center animate-pulse duration-[3000ms]">
+<div class="w-32 h-32 bg-surface-container-highest rounded-3xl flex items-center justify-center border-2 border-outline-variant border-dashed">
+<span class="material-symbols-outlined text-[64px] text-outline" data-icon="search_off" style="font-variation-settings: 'FILL' 0;">search_off</span>
+</div>
+<!-- Asymmetric floating elements -->
+<div class="absolute -top-4 -right-4 bg-tertiary-fixed text-on-tertiary-fixed p-3 rounded-xl shadow-lg border border-tertiary-container">
+<span class="material-symbols-outlined" data-icon="location_away">location_away</span>
+</div>
+<div class="absolute -bottom-2 -left-6 bg-secondary-container text-on-secondary-container p-4 rounded-full shadow-md">
+<span class="material-symbols-outlined" data-icon="construction">construction</span>
+</div>
+</div>
+</div>
+<!-- Content -->
+<div class="space-y-stack-md mb-stack-lg">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Aucun artisan trouvé</h2>
+<p class="text-on-surface-variant font-body-md text-body-md px-4 leading-relaxed">
+                    Il semble que nos experts soient occupés ailleurs ou hors de votre zone actuelle de <span class="font-bold text-primary">Lomé</span>. 
+                    Ne vous inquiétez pas, votre projet mérite la meilleure expertise !
+                </p>
+</div>
+<!-- Bento-style Suggestion Grid -->
+<div class="grid grid-cols-2 gap-stack-sm w-full mb-stack-lg">
+<div class="p-4 bg-surface-container-lowest border border-outline-variant rounded-xl flex flex-col items-start text-left gap-2 hover:bg-surface-container-low transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-secondary" data-icon="travel_explore">travel_explore</span>
+<span class="font-label-lg text-label-lg text-on-surface">Élargir le rayon</span>
+<span class="text-xs text-on-surface-variant">+10 km autour de vous</span>
+</div>
+<div class="p-4 bg-surface-container-lowest border border-outline-variant rounded-xl flex flex-col items-start text-left gap-2 hover:bg-surface-container-low transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-tertiary" data-icon="category">category</span>
+<span class="font-label-lg text-label-lg text-on-surface">Changer métier</span>
+<span class="text-xs text-on-surface-variant">Voir tous les métiers</span>
+</div>
+</div>
+<!-- Primary Action -->
+<div class="w-full space-y-4">
+<button class="w-full h-14 bg-primary text-on-primary font-label-lg text-label-lg rounded-xl flex items-center justify-center gap-2 hover:brightness-110 active:scale-[0.98] transition-all shadow-md">
+<span class="material-symbols-outlined" data-icon="restart_alt">restart_alt</span>
+                    Réessayer la recherche
+                </button>
+<button class="w-full h-14 bg-transparent border-2 border-secondary text-secondary font-label-lg text-label-lg rounded-xl flex items-center justify-center gap-2 hover:bg-secondary-container/10 active:scale-[0.98] transition-all">
+                    Élargir ma zone de recherche
+                </button>
+</div>
+<!-- Help link -->
+<button class="mt-stack-lg text-on-surface-variant font-label-md text-label-md underline underline-offset-4 decoration-outline-variant hover:text-primary transition-colors">
+                Besoin d'aide pour trouver un professionnel ?
+            </button>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 bg-surface dark:bg-surface-container-low border-t border-outline-variant dark:border-outline flex justify-around items-center h-16 pb-safe px-2">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-md text-label-md">Accueil</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed-dim font-bold hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="search" style="font-variation-settings: 'FILL' 1;">search</span>
+<span class="font-label-md text-label-md">Recherche</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="handyman">handyman</span>
+<span class="font-label-md text-label-md">Missions</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-md text-label-md">Profil</span>
+</a>
+</nav>
+<script>
+        // Simple haptic feedback simulation
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('click', () => {
+                if (window.navigator.vibrate) {
+                    window.navigator.vibrate(10);
+                }
+            });
+        });
+    </script>
+</body></html>

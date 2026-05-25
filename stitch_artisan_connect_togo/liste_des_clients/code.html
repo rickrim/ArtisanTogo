@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Artisan Connect Admin - Client Directory</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary": "#705d00",
+                      "on-background": "#091d2e",
+                      "secondary-fixed": "#cce5ff",
+                      "on-secondary": "#ffffff",
+                      "surface-dim": "#c9dcf3",
+                      "on-secondary-fixed-variant": "#004b73",
+                      "on-primary-container": "#94c5ee",
+                      "error-container": "#ffdad6",
+                      "secondary-fixed-dim": "#92ccff",
+                      "on-surface": "#091d2e",
+                      "secondary": "#006397",
+                      "primary-fixed": "#cbe6ff",
+                      "inverse-surface": "#203243",
+                      "inverse-on-surface": "#e8f2ff",
+                      "surface-container-highest": "#d1e4fb",
+                      "surface-container": "#e3efff",
+                      "on-tertiary-fixed": "#221b00",
+                      "on-surface-variant": "#41474e",
+                      "on-error-container": "#93000a",
+                      "inverse-primary": "#9bccf6",
+                      "error": "#ba1a1a",
+                      "on-tertiary-container": "#4c3e00",
+                      "on-secondary-fixed": "#001d31",
+                      "tertiary-fixed": "#ffe174",
+                      "surface-container-low": "#edf4ff",
+                      "surface": "#f7f9ff",
+                      "outline-variant": "#c1c7cf",
+                      "tertiary-fixed-dim": "#e7c433",
+                      "on-error": "#ffffff",
+                      "primary": "#003b5a",
+                      "on-tertiary-fixed-variant": "#554500",
+                      "on-tertiary": "#ffffff",
+                      "on-secondary-container": "#004d77",
+                      "background": "#f7f9ff",
+                      "outline": "#72787f",
+                      "surface-variant": "#d1e4fb",
+                      "secondary-container": "#71c0fe",
+                      "surface-tint": "#2f6388",
+                      "on-primary": "#ffffff",
+                      "on-primary-fixed-variant": "#0e4b6e",
+                      "on-primary-fixed": "#001e30",
+                      "surface-container-lowest": "#ffffff",
+                      "primary-fixed-dim": "#9bccf6",
+                      "primary-container": "#1a5276",
+                      "tertiary-container": "#caa911",
+                      "surface-container-high": "#d9eaff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter-mobile": "1rem",
+                      "stack-md": "1rem",
+                      "margin-mobile": "1.25rem",
+                      "stack-sm": "0.5rem",
+                      "stack-lg": "2rem",
+                      "touch-target": "48px"
+              },
+              "fontFamily": {
+                      "label-lg": ["Atkinson Hyperlegible Next"],
+                      "headline-lg-mobile": ["Plus Jakarta Sans"],
+                      "label-md": ["Atkinson Hyperlegible Next"],
+                      "body-lg": ["Atkinson Hyperlegible Next"],
+                      "headline-lg": ["Plus Jakarta Sans"],
+                      "headline-xl": ["Plus Jakarta Sans"],
+                      "body-md": ["Atkinson Hyperlegible Next"]
+              },
+              "fontSize": {
+                      "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["22px", {"lineHeight": "28px", "fontWeight": "700"}],
+                      "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                      "headline-xl": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-nav-indicator {
+            position: relative;
+        }
+        .active-nav-indicator::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            height: 24px;
+            width: 4px;
+            background-color: #003b5a;
+            border-radius: 0 4px 4px 0;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky bg-surface dark:bg-surface-container-highest border-b border-outline-variant dark:border-outline z-50 flex justify-between items-center h-16 px-gutter-mobile md:px-stack-lg transition-colors">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary cursor-pointer active:scale-95 transition-all">menu</span>
+<h1 class="font-headline-lg text-headline-lg font-bold text-primary dark:text-primary-fixed-dim">Artisan Connect Admin</h1>
+</div>
+<div class="flex items-center gap-stack-md">
+<div class="hidden md:flex items-center gap-4 mr-4">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:bg-surface-container-low p-2 rounded-full transition-all">search</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:bg-surface-container-low p-2 rounded-full transition-all">notifications</span>
+</div>
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-bold overflow-hidden cursor-pointer active:scale-95 transition-all">
+<img alt="Admin Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuByYNIFJYl--MjxQnEkdWz5GIG0vNvi9CYy-7TiF-_LKQkwxuX_DIHM6ILaSfzjBv0t-ADX6e2K6Np5w9Rxx-rYh_VPk6eZwscWznBc3gVgoGD_l-4IPgNy55uXib-Veis_kSTPxmpIaXgEfQTLgEI-W6qNAktYL5wlX-C2gu4FsofJhnPAQTa0WCJF5S_FC03RWLKr2KFMUtsN9i8exlxDQZSgUpH9AwoywbslttF9POIGFTvW79Spt1B7k8l80Q44LOGjlK5x99M"/>
+</div>
+</div>
+</header>
+<div class="flex">
+<!-- NavigationDrawer -->
+<aside class="hidden md:flex h-screen w-72 fixed left-0 top-0 pt-16 bg-surface-container-low dark:bg-surface-container-lowest border-r border-outline-variant dark:border-outline flex-col gap-stack-sm py-stack-lg z-40">
+<div class="px-6 py-4">
+<h2 class="font-headline-xl text-headline-xl text-primary">Platform Control</h2>
+</div>
+<nav class="flex flex-col gap-1 overflow-y-auto">
+<a class="flex items-center gap-4 text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest rounded-r-full px-6 py-3 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-lg text-label-lg">Dashboard</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest rounded-r-full px-6 py-3 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="handyman">handyman</span>
+<span class="font-label-lg text-label-lg">Artisans</span>
+</a>
+<a class="flex items-center gap-4 bg-secondary-container text-on-secondary-container rounded-r-full font-bold px-6 py-3 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="group" style="font-variation-settings: 'FILL' 1;">group</span>
+<span class="font-label-lg text-label-lg">Clients</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest rounded-r-full px-6 py-3 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="report">report</span>
+<span class="font-label-lg text-label-lg">Moderation</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest rounded-r-full px-6 py-3 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="font-label-lg text-label-lg">Transactions</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest rounded-r-full px-6 py-3 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="campaign">campaign</span>
+<span class="font-label-lg text-label-lg">Notifications</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest rounded-r-full px-6 py-3 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-lg text-label-lg">Settings</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-72 min-h-screen bg-background px-gutter-mobile md:px-stack-lg py-stack-lg">
+<!-- Page Header & Stats Bento -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-stack-md mb-stack-lg">
+<div class="lg:col-span-2 flex flex-col justify-center">
+<h2 class="font-headline-xl text-headline-xl text-primary mb-1">Client Directory</h2>
+<p class="text-on-surface-variant font-body-md">Manage and monitor all users registered as clients on Artisan Connect.</p>
+</div>
+<div class="grid grid-cols-2 gap-stack-sm">
+<div class="bg-surface-container-highest p-stack-md rounded-xl border border-outline-variant flex flex-col items-center justify-center text-center">
+<span class="font-headline-lg text-primary">1,248</span>
+<span class="font-label-md text-on-surface-variant uppercase tracking-wider">Total Clients</span>
+</div>
+<div class="bg-tertiary-fixed p-stack-md rounded-xl border border-outline-variant flex flex-col items-center justify-center text-center">
+<span class="font-headline-lg text-tertiary">+84</span>
+<span class="font-label-md text-on-tertiary-fixed-variant uppercase tracking-wider">This Month</span>
+</div>
+</div>
+</section>
+<!-- Search & Filtering Cluster -->
+<div class="bg-surface-container rounded-2xl p-stack-md mb-stack-lg border border-outline-variant">
+<div class="flex flex-col md:flex-row gap-stack-md items-center justify-between">
+<div class="relative w-full md:w-1/2">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full h-[56px] pl-12 pr-4 bg-surface-container-lowest border border-outline rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-all font-body-md text-on-surface outline-none" placeholder="Search by name, email, or phone..." type="text"/>
+</div>
+<div class="flex gap-2 overflow-x-auto w-full md:w-auto pb-2 md:pb-0 no-scrollbar">
+<button class="bg-primary text-on-primary px-6 h-[40px] rounded-full font-label-lg flex items-center gap-2 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[20px]">tune</span>
+                            Filters
+                        </button>
+<div class="flex gap-2">
+<span class="bg-secondary-container text-on-secondary-container px-4 h-[40px] rounded-full flex items-center font-label-md border border-outline-variant cursor-pointer hover:bg-secondary-fixed transition-colors">Active</span>
+<span class="bg-surface-container-highest text-on-surface-variant px-4 h-[40px] rounded-full flex items-center font-label-md border border-outline-variant cursor-pointer hover:bg-surface-variant transition-colors">Inactive</span>
+<span class="bg-surface-container-highest text-on-surface-variant px-4 h-[40px] rounded-full flex items-center font-label-md border border-outline-variant cursor-pointer hover:bg-surface-variant transition-colors">Premium</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Client Directory List (Asymmetric/High-End Layout) -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-stack-md">
+<!-- Client Card 1 -->
+<div class="bg-surface-container-lowest rounded-2xl border border-outline-variant hover:border-primary transition-all duration-300 group overflow-hidden flex flex-col shadow-sm hover:shadow-md">
+<div class="p-6 border-b border-outline-variant flex justify-between items-start">
+<div class="flex gap-4">
+<img alt="Client" class="w-14 h-14 rounded-full bg-surface-container-high object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBf_NsN2P_ravaZKro3ZBxRFPBduKMaE0RwuO9An9eEEbKYCbCzI1Tz6Jnsypbb2QzXPSIVoG4vhhm_JrskrXulBBvTZ_kvBMJiP_u1wcieu6EMK5rjEWdzVlpau-NwRL8rlxmroktOxKwYOXJZYTn4KX44dX4UpO6YiriQh_CGVrmQBMhBFg6cpU3UdT50Av9VHSqm5E8r-mjJSWVAQyN__q6cIjvUFqtr3wYJDbvvtNiD4G-Xm_-3QDQwdnZfA5tR7qzBNFbBeiE"/>
+<div>
+<h3 class="font-headline-lg text-primary group-hover:text-secondary transition-colors">Abidemi Okafor</h3>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+<span class="font-label-md">Lomé, Togo</span>
+</div>
+</div>
+</div>
+<span class="bg-green-100 text-green-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full border border-green-200">ACTIVE</span>
+</div>
+<div class="p-6 grid grid-cols-2 gap-4 bg-surface-container-low/30">
+<div class="flex flex-col">
+<span class="font-label-md text-outline uppercase tracking-tight text-[10px]">Contact</span>
+<span class="font-body-md text-on-surface truncate">+228 90 12 34 56</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-outline uppercase tracking-tight text-[10px]">Joined</span>
+<span class="font-body-md text-on-surface">Oct 12, 2023</span>
+</div>
+<div class="flex flex-col col-span-2">
+<div class="flex items-center justify-between bg-primary-container/10 p-3 rounded-lg border border-primary-container/20">
+<span class="font-label-lg text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">calendar_today</span>
+                                    Total Bookings
+                                </span>
+<span class="font-headline-lg text-primary">12</span>
+</div>
+</div>
+</div>
+<div class="p-4 bg-surface-container-lowest border-t border-outline-variant mt-auto">
+<button class="w-full h-touch-target rounded-lg border-2 border-secondary text-secondary font-label-lg hover:bg-secondary hover:text-on-secondary transition-all flex items-center justify-center gap-2">
+                            View Full Profile
+                            <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Client Card 2 -->
+<div class="bg-surface-container-lowest rounded-2xl border border-outline-variant hover:border-primary transition-all duration-300 group overflow-hidden flex flex-col shadow-sm hover:shadow-md">
+<div class="p-6 border-b border-outline-variant flex justify-between items-start">
+<div class="flex gap-4">
+<img alt="Client" class="w-14 h-14 rounded-full bg-surface-container-high object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMCTKfi3CLRh26yfWI1WFb-T_Uidsg0YL8Ywh-eYE6yn4i9XxyO8rVGFk85V24vCUnxVkb4-zxonL8Pl4wswPKhg8YZf-wuQN9cJOktMu-w5hni3TVN6P9jFL4Wq8pS3jgbld1BA7UbFvdKmY-ecfXvGGPNWXfKItfS3UNxf-nss61kOGLGuFNQ_jcvr2RAcAtlal_JMNhVXqyoVeY-KG0kojocTnMGGUIAhGdd-g6wkODUx4t8qL5riUsk2HmBb52P9YrP3H0B_c"/>
+<div>
+<h3 class="font-headline-lg text-primary group-hover:text-secondary transition-colors">Kossi Mensah</h3>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+<span class="font-label-md">Aného, Togo</span>
+</div>
+</div>
+</div>
+<span class="bg-outline-variant text-on-surface-variant text-[11px] font-bold px-2.5 py-0.5 rounded-full border border-outline">INACTIVE</span>
+</div>
+<div class="p-6 grid grid-cols-2 gap-4 bg-surface-container-low/30">
+<div class="flex flex-col">
+<span class="font-label-md text-outline uppercase tracking-tight text-[10px]">Contact</span>
+<span class="font-body-md text-on-surface truncate">+228 91 55 88 99</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-outline uppercase tracking-tight text-[10px]">Joined</span>
+<span class="font-body-md text-on-surface">Jan 05, 2024</span>
+</div>
+<div class="flex flex-col col-span-2">
+<div class="flex items-center justify-between bg-primary-container/10 p-3 rounded-lg border border-primary-container/20">
+<span class="font-label-lg text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">calendar_today</span>
+                                    Total Bookings
+                                </span>
+<span class="font-headline-lg text-primary">02</span>
+</div>
+</div>
+</div>
+<div class="p-4 bg-surface-container-lowest border-t border-outline-variant mt-auto">
+<button class="w-full h-touch-target rounded-lg border-2 border-secondary text-secondary font-label-lg hover:bg-secondary hover:text-on-secondary transition-all flex items-center justify-center gap-2">
+                            View Full Profile
+                            <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Client Card 3 -->
+<div class="bg-surface-container-lowest rounded-2xl border border-outline-variant hover:border-primary transition-all duration-300 group overflow-hidden flex flex-col shadow-sm hover:shadow-md">
+<div class="p-6 border-b border-outline-variant flex justify-between items-start">
+<div class="flex gap-4">
+<img alt="Client" class="w-14 h-14 rounded-full bg-surface-container-high object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQ3XryWHTykwubrEmEEWnKCbcjUR59ktK7sd5bs9qTR8UqFj6TkiR5x5Ceos-3RhB4fPRMBlgoNuFampCmw3tdgpY0V4hC2IY7GvrKa3D3rgcDZ3_YAz3JjvKHixUQzNb_1PoWAeuDaLycT4FR6UhDdZWAauqL29732jq8LiRLfyLcRMgDUDKy2sM5SS7n_rRbYuKNWgZMZJOGSSrpFsumCwQCqPOfP_yMRWmgMeSO2i7fuOaMkE_8DWVLZRVwJs_ZEBUrWl3BIFI"/>
+<div>
+<h3 class="font-headline-lg text-primary group-hover:text-secondary transition-colors">Ama Lawson</h3>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+<span class="font-label-md">Kara, Togo</span>
+</div>
+</div>
+</div>
+<span class="bg-green-100 text-green-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full border border-green-200">ACTIVE</span>
+</div>
+<div class="p-6 grid grid-cols-2 gap-4 bg-surface-container-low/30">
+<div class="flex flex-col">
+<span class="font-label-md text-outline uppercase tracking-tight text-[10px]">Contact</span>
+<span class="font-body-md text-on-surface truncate">+228 92 00 11 22</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-outline uppercase tracking-tight text-[10px]">Joined</span>
+<span class="font-body-md text-on-surface">Nov 20, 2023</span>
+</div>
+<div class="flex flex-col col-span-2">
+<div class="flex items-center justify-between bg-primary-container/10 p-3 rounded-lg border border-primary-container/20">
+<span class="font-label-lg text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">calendar_today</span>
+                                    Total Bookings
+                                </span>
+<span class="font-headline-lg text-primary">28</span>
+</div>
+</div>
+</div>
+<div class="p-4 bg-surface-container-lowest border-t border-outline-variant mt-auto">
+<button class="w-full h-touch-target rounded-lg border-2 border-secondary text-secondary font-label-lg hover:bg-secondary hover:text-on-secondary transition-all flex items-center justify-center gap-2">
+                            View Full Profile
+                            <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Client Card 4 -->
+<div class="bg-surface-container-lowest rounded-2xl border border-outline-variant hover:border-primary transition-all duration-300 group overflow-hidden flex flex-col shadow-sm hover:shadow-md">
+<div class="p-6 border-b border-outline-variant flex justify-between items-start">
+<div class="flex gap-4">
+<img alt="Client" class="w-14 h-14 rounded-full bg-surface-container-high object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC16nQA0i3tDlU3NEn_oLl-qqp3WgEC_Ce-iTIJSoDHMv3hnz5BBmxUPNQe2O2RZ3RgWw9KQEAQ3y2Ba0DHf9gmLksM6ytGufg-bx9qw3gLd2nhE-487U-tNXY35zuKrRxsYFz1Zt555wdroEd7kZhbF8uDoBUICVedoV-5M2gpaTda9q39f1mih1-lfIG3t47BlxLqD4CRA0A4eWDzE1cyIcVc8ZU8UhfV-bzK-dQ8Rd7I8Xyw8gxCnaN-JaeauTC7f9dIAZe2KIE"/>
+<div>
+<h3 class="font-headline-lg text-primary group-hover:text-secondary transition-colors">Tunde Bakare</h3>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+<span class="font-label-md">Kpalimé, Togo</span>
+</div>
+</div>
+</div>
+<span class="bg-green-100 text-green-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full border border-green-200">ACTIVE</span>
+</div>
+<div class="p-6 grid grid-cols-2 gap-4 bg-surface-container-low/30">
+<div class="flex flex-col">
+<span class="font-label-md text-outline uppercase tracking-tight text-[10px]">Contact</span>
+<span class="font-body-md text-on-surface truncate">+228 93 44 55 66</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-outline uppercase tracking-tight text-[10px]">Joined</span>
+<span class="font-body-md text-on-surface">Dec 02, 2023</span>
+</div>
+<div class="flex flex-col col-span-2">
+<div class="flex items-center justify-between bg-primary-container/10 p-3 rounded-lg border border-primary-container/20">
+<span class="font-label-lg text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">calendar_today</span>
+                                    Total Bookings
+                                </span>
+<span class="font-headline-lg text-primary">05</span>
+</div>
+</div>
+</div>
+<div class="p-4 bg-surface-container-lowest border-t border-outline-variant mt-auto">
+<button class="w-full h-touch-target rounded-lg border-2 border-secondary text-secondary font-label-lg hover:bg-secondary hover:text-on-secondary transition-all flex items-center justify-center gap-2">
+                            View Full Profile
+                            <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Client Card 5 -->
+<div class="bg-surface-container-lowest rounded-2xl border border-outline-variant hover:border-primary transition-all duration-300 group overflow-hidden flex flex-col shadow-sm hover:shadow-md">
+<div class="p-6 border-b border-outline-variant flex justify-between items-start">
+<div class="flex gap-4">
+<img alt="Client" class="w-14 h-14 rounded-full bg-surface-container-high object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCn0rMHPHctBLXzZBkz0CxAlTho964Pk20LE81c2OZoLTIxSJ99cXGlg6k-RoiThDRZ-z4S7kLu3HzAN2JjBtpwFbdg5VmYTfMGqfg2z5V7cWjIfP0thMIJiFL-SnVF2NGDlNH1TjfrF3ZyOFyHQiOqrEKedkM4FJCDgGagdbb0w6wWbivzdXm3fUJjPabtGJNQi9MUEjbG03YQik-wBwGOJTaYq7a3ztMY11-ldsZu0cjMQJtueZHEc0hntnn09OVyrm9wPtI9bmc"/>
+<div>
+<h3 class="font-headline-lg text-primary group-hover:text-secondary transition-colors">Ewui Gavi</h3>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+<span class="font-label-md">Atakpamé, Togo</span>
+</div>
+</div>
+</div>
+<span class="bg-green-100 text-green-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full border border-green-200">ACTIVE</span>
+</div>
+<div class="p-6 grid grid-cols-2 gap-4 bg-surface-container-low/30">
+<div class="flex flex-col">
+<span class="font-label-md text-outline uppercase tracking-tight text-[10px]">Contact</span>
+<span class="font-body-md text-on-surface truncate">+228 97 77 88 11</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-outline uppercase tracking-tight text-[10px]">Joined</span>
+<span class="font-body-md text-on-surface">Feb 14, 2024</span>
+</div>
+<div class="flex flex-col col-span-2">
+<div class="flex items-center justify-between bg-primary-container/10 p-3 rounded-lg border border-primary-container/20">
+<span class="font-label-lg text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">calendar_today</span>
+                                    Total Bookings
+                                </span>
+<span class="font-headline-lg text-primary">09</span>
+</div>
+</div>
+</div>
+<div class="p-4 bg-surface-container-lowest border-t border-outline-variant mt-auto">
+<button class="w-full h-touch-target rounded-lg border-2 border-secondary text-secondary font-label-lg hover:bg-secondary hover:text-on-secondary transition-all flex items-center justify-center gap-2">
+                            View Full Profile
+                            <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Empty "Add New Client" CTA Card -->
+<div class="bg-surface-container-high/30 rounded-2xl border-2 border-dashed border-outline-variant flex flex-col items-center justify-center p-stack-lg min-h-[350px] hover:bg-surface-container-high transition-all cursor-pointer group">
+<div class="w-16 h-16 rounded-full bg-white flex items-center justify-center mb-4 shadow-sm group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary text-[32px]">person_add</span>
+</div>
+<h3 class="font-headline-lg text-primary text-center">Register New Client</h3>
+<p class="font-body-md text-on-surface-variant text-center max-w-[200px] mt-2">Manually onboard a new client to the platform directory.</p>
+</div>
+</div>
+<!-- Pagination -->
+<div class="mt-stack-lg flex items-center justify-between border-t border-outline-variant pt-stack-md">
+<span class="font-label-md text-on-surface-variant">Showing 1-6 of 1,248 clients</span>
+<div class="flex gap-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg bg-primary text-on-primary font-bold">1</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant hover:bg-surface-container transition-all font-bold">2</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant hover:bg-surface-container transition-all font-bold">3</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</main>
+</div>
+<!-- Footer -->
+<footer class="w-full bottom-0 bg-surface-container-lowest dark:bg-surface-container-low border-t border-outline-variant py-stack-md px-stack-lg md:ml-72 flex flex-col md:flex-row justify-between items-center transition-colors">
+<div class="mb-4 md:mb-0">
+<p class="font-label-md text-on-surface-variant dark:text-on-surface">© 2024 Togo Artisan Marketplace Admin Panel. All Rights Reserved.</p>
+</div>
+<div class="flex gap-stack-lg">
+<a class="font-label-md text-on-surface-variant hover:text-primary transition-colors cursor-pointer" href="#">Support Hub</a>
+<a class="font-label-md text-on-surface-variant hover:text-primary transition-colors cursor-pointer" href="#">Privacy Policy</a>
+<a class="font-label-md text-on-surface-variant hover:text-primary transition-colors cursor-pointer" href="#">System Status</a>
+</div>
+</footer>
+<!-- Interactive Search Experience Simulation -->
+<script>
+        // Simple search highlight animation
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('scale-[1.01]');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('scale-[1.01]');
+        });
+        
+        // Ripple-like effect for cards (visual only)
+        const cards = document.querySelectorAll('.group');
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-4px)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body></html>

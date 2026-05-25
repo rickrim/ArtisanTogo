@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Artisan Verification Detail | Artisan Connect Admin</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Atkinson+Hyperlegible+Next:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#705d00",
+                        "on-background": "#091d2e",
+                        "secondary-fixed": "#cce5ff",
+                        "on-secondary": "#ffffff",
+                        "surface-dim": "#c9dcf3",
+                        "on-secondary-fixed-variant": "#004b73",
+                        "on-primary-container": "#94c5ee",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#92ccff",
+                        "on-surface": "#091d2e",
+                        "secondary": "#006397",
+                        "primary-fixed": "#cbe6ff",
+                        "inverse-surface": "#203243",
+                        "inverse-on-surface": "#e8f2ff",
+                        "surface-container-highest": "#d1e4fb",
+                        "surface-container": "#e3efff",
+                        "on-tertiary-fixed": "#221b00",
+                        "on-surface-variant": "#41474e",
+                        "on-error-container": "#93000a",
+                        "inverse-primary": "#9bccf6",
+                        "error": "#ba1a1a",
+                        "on-tertiary-container": "#4c3e00",
+                        "on-secondary-fixed": "#001d31",
+                        "tertiary-fixed": "#ffe174",
+                        "surface-container-low": "#edf4ff",
+                        "surface": "#f7f9ff",
+                        "outline-variant": "#c1c7cf",
+                        "tertiary-fixed-dim": "#e7c433",
+                        "on-error": "#ffffff",
+                        "primary": "#003b5a",
+                        "on-tertiary-fixed-variant": "#554500",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-container": "#004d77",
+                        "background": "#f7f9ff",
+                        "outline": "#72787f",
+                        "surface-variant": "#d1e4fb",
+                        "secondary-container": "#71c0fe",
+                        "surface-tint": "#2f6388",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed-variant": "#0e4b6e",
+                        "on-primary-fixed": "#001e30",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed-dim": "#9bccf6",
+                        "primary-container": "#1a5276",
+                        "tertiary-container": "#caa911",
+                        "surface-container-high": "#d9eaff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter-mobile": "1rem",
+                        "stack-md": "1rem",
+                        "margin-mobile": "1.25rem",
+                        "stack-sm": "0.5rem",
+                        "stack-lg": "2rem",
+                        "touch-target": "48px"
+                    },
+                    "fontFamily": {
+                        "label-lg": ["Atkinson Hyperlegible Next"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "label-md": ["Atkinson Hyperlegible Next"],
+                        "body-lg": ["Atkinson Hyperlegible Next"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "headline-xl": ["Plus Jakarta Sans"],
+                        "body-md": ["Atkinson Hyperlegible Next"]
+                    },
+                    "fontSize": {
+                        "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["22px", {"lineHeight": "28px", "fontWeight": "700"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "headline-xl": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #f7f9ff;
+            color: #091d2e;
+        }
+        .hide-scroll::-webkit-scrollbar {
+            display: none;
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 1.5rem;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface-container-highest w-full top-0 sticky flex justify-between items-center h-16 px-gutter-mobile md:px-stack-lg z-50 border-b border-outline-variant dark:border-outline">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim cursor-pointer active:scale-95" data-icon="menu">menu</span>
+<h1 class="font-headline-lg text-headline-lg font-bold text-primary dark:text-primary-fixed-dim">Artisan Connect Admin</h1>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-bold overflow-hidden">
+<img alt="Admin" data-alt="A professional headshot of a senior administrator in a clean modern office. The lighting is bright and corporate, matching the trustworthy aesthetic of the platform. He has a warm yet authoritative expression, emphasizing the reliability and security of the Togo Artisan Marketplace system." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3Mr39lw4wL2rOK-nlHa9qVvRA0rkM0-5SE_QWPDzrKTjgfXbUe3eLPUa9u-2AUuPpGjSStqhh74zSo8meZEXm_WJpBXfZ5Kd1NMZZRO-YUngrL54jHnY2DyCJ8Eb-1l00jLET49dm5v8h4ikjl8XiUMk6Q5rfAGAXx3cbbjGufNnnWgbjyU3NkznHuKe73-qERfkDCAj5U9RyAw0VVqIfvNFem2MNKIjTQwAJW6YTMUhQBB9iP5_o5qivUqswbVykkNX_uEhzuPg"/>
+</div>
+</div>
+</header>
+<!-- Navigation Drawer -->
+<aside class="hidden md:flex h-screen w-72 fixed left-0 top-0 bg-surface-container-low dark:bg-surface-container-lowest border-r border-outline-variant dark:border-outline flex-col gap-stack-sm py-stack-lg z-40">
+<div class="px-6 pb-6">
+<h2 class="font-headline-xl text-headline-xl text-primary">Platform Control</h2>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-4 text-on-surface-variant hover:bg-surface-container-highest rounded-r-full px-6 py-3 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-lg text-label-lg">Dashboard</span>
+</a>
+<a class="flex items-center gap-4 bg-secondary-container text-on-secondary-container rounded-r-full font-bold px-6 py-3 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="handyman">handyman</span>
+<span class="font-label-lg text-label-lg">Artisans</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant hover:bg-surface-container-highest rounded-r-full px-6 py-3 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-label-lg text-label-lg">Clients</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant hover:bg-surface-container-highest rounded-r-full px-6 py-3 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="report">report</span>
+<span class="font-label-lg text-label-lg">Moderation</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant hover:bg-surface-container-highest rounded-r-full px-6 py-3 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="font-label-lg text-label-lg">Transactions</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant hover:bg-surface-container-highest rounded-r-full px-6 py-3 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="campaign">campaign</span>
+<span class="font-label-lg text-label-lg">Notifications</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant hover:bg-surface-container-highest rounded-r-full px-6 py-3 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-lg text-label-lg">Settings</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content -->
+<main class="ml-0 md:ml-72 p-stack-md md:p-stack-lg min-h-screen flex flex-col gap-8">
+<!-- Header Section -->
+<section class="flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
+<div class="flex items-center gap-6">
+<div class="w-24 h-24 rounded-2xl bg-surface-container-highest overflow-hidden border-2 border-primary">
+<img alt="Artisan Profile" data-alt="A portrait of a skilled Togolese woodworker in his thirties, wearing a clean canvas apron in a sun-drenched carpentry workshop. He is looking confidently at the camera, surrounded by hand tools and raw timber. The image is captured in a high-contrast, professional documentary style, emphasizing craftsmanship and dignity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0wSlk0uMVLE6Xpry3rSZmYEhwGfCYzaCMnPsa9zP_Q6rKlqZtPO17CfgBjorWh8DR8JD9qNODoMFid4RcuC-7PHLCCGAFjKjNNvMZdA6PnDDo6AD43l0UFePPPmt_J5FD1csWBnfi6hWyEFiyqQaVPaQXB3BzAY7ZL-vG6UzRWmn3QTd1Z2LoX4i5R1PVOmXwTnWXab9RV9cYFRhLH6I2nBxwC9VdyyjT8NrInS_rmwf1lNoR_NMh3SW540l3qXJSWSd18iyr5OU"/>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<h2 class="font-headline-xl text-headline-xl">Koffi Mensah</h2>
+<span class="bg-tertiary-container text-on-tertiary-container text-[10px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider">Pending Review</span>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Master Carpenter • Lomé, Togo</p>
+<div class="flex items-center gap-4 mt-2">
+<span class="flex items-center gap-1 font-label-lg text-label-lg text-secondary">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span> 4.8 (24 reviews)
+                        </span>
+<span class="text-outline-variant">•</span>
+<span class="font-label-lg text-label-lg text-on-surface-variant">Joined Oct 2023</span>
+</div>
+</div>
+</div>
+<div class="flex flex-wrap gap-3">
+<button class="bg-surface border border-error text-error px-6 py-3 rounded-xl font-label-lg text-label-lg hover:bg-error-container transition-colors active:scale-95 flex items-center gap-2">
+<span class="material-symbols-outlined">block</span> Decline
+                </button>
+<button class="bg-surface border border-primary text-primary px-6 py-3 rounded-xl font-label-lg text-label-lg hover:bg-surface-container-low transition-colors active:scale-95 flex items-center gap-2">
+<span class="material-symbols-outlined">contact_support</span> Info Request
+                </button>
+<button class="bg-primary text-on-primary px-8 py-3 rounded-xl font-label-lg text-label-lg hover:brightness-110 shadow-lg active:scale-95 flex items-center gap-2">
+<span class="material-symbols-outlined">verified</span> Verify Artisan
+                </button>
+</div>
+</section>
+<!-- Bento Grid Layout -->
+<div class="bento-grid">
+<!-- Documents & Certifications -->
+<div class="col-span-12 lg:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-2xl p-6 flex flex-col gap-6">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-lg text-headline-lg flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">description</span> Legal Documentation
+                    </h3>
+<span class="text-on-surface-variant font-label-md text-label-md">3 Files Attached</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- ID Document -->
+<div class="p-4 border border-outline-variant rounded-xl flex flex-col gap-3 group cursor-pointer hover:border-primary transition-colors">
+<div class="flex justify-between items-start">
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">National ID Card</p>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase">Front &amp; Back</p>
+</div>
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">visibility</span>
+</div>
+<div class="h-32 bg-surface-container-high rounded-lg overflow-hidden">
+<img alt="ID Document Blur" class="blur-md opacity-50 w-full h-full object-cover" data-alt="A blurred identification document held against a neutral grey background. The lighting is even and diffused, suggesting a scanned or photographed document for security verification. The high-contrast UI surroundings keep the focus on the data integrity without revealing personal details in this preview." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAL1k59UxwNOZbTcECZ7jzcL8mH_EFAF3CqBnXvW_wFZkfIepDJuT9isY6lcMDZWIaihWDl3Gxkakvi68dwoZ9ZE866K5v7-LoJ9QuJlUBfOa9uchjp6FNz9l81asRbjiJ_BMU2V8v4VZ9B99dO1KVa_24SpGG_62Iqp4HK2m4SEflvX17vstprHu_pxaItzQRp52vVD49bGrrMik5SbKRkpluMSAjCA6gRKtyuYfZt6-1khPpsu8qCN7KqjC_dBKidF8nlxmsG0cU"/>
+</div>
+</div>
+<!-- Certification -->
+<div class="p-4 border border-outline-variant rounded-xl flex flex-col gap-3 group cursor-pointer hover:border-primary transition-colors">
+<div class="flex justify-between items-start">
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Artisan Certificate</p>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase">Trade Ministry Togo</p>
+</div>
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">visibility</span>
+</div>
+<div class="h-32 bg-surface-container-high rounded-lg overflow-hidden flex items-center justify-center border-2 border-dashed border-outline">
+<span class="material-symbols-outlined text-4xl text-outline">verified_user</span>
+</div>
+</div>
+</div>
+<div class="mt-4 p-4 bg-surface-container-low rounded-xl flex items-start gap-4">
+<span class="material-symbols-outlined text-primary mt-1">info</span>
+<div>
+<p class="font-label-lg text-label-lg font-bold">Verification Note</p>
+<p class="font-body-md text-body-md text-on-surface-variant">The ID document matches the user's registration name and DOB. The trade certificate was issued by the CNM-Togo in 2021 and remains valid until 2026.</p>
+</div>
+</div>
+</div>
+<!-- Profile Stats/History -->
+<div class="col-span-12 lg:col-span-4 bg-primary-container text-on-primary-container rounded-2xl p-6 flex flex-col gap-6">
+<h3 class="font-headline-lg text-headline-lg">Account Health</h3>
+<div class="flex flex-col gap-4">
+<div class="flex justify-between items-center py-2 border-b border-on-primary-container/20">
+<span class="font-body-md text-body-md">Success Rate</span>
+<span class="font-headline-lg text-headline-lg">98%</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-on-primary-container/20">
+<span class="font-body-md text-body-md">Completed Jobs</span>
+<span class="font-headline-lg text-headline-lg">142</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-on-primary-container/20">
+<span class="font-body-md text-body-md">Dispute History</span>
+<span class="font-headline-lg text-headline-lg">0</span>
+</div>
+<div class="flex justify-between items-center py-2">
+<span class="font-body-md text-body-md">Avg Response</span>
+<span class="font-headline-lg text-headline-lg">2.4h</span>
+</div>
+</div>
+<div class="mt-auto bg-on-primary-container/10 p-4 rounded-xl">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-secondary-container">history</span>
+<span class="font-label-lg text-label-lg">Recent Logs</span>
+</div>
+<ul class="flex flex-col gap-2 opacity-80">
+<li class="text-[12px] flex justify-between"><span>Profile Updated</span> <span>2d ago</span></li>
+<li class="text-[12px] flex justify-between"><span>New Documents</span> <span>3d ago</span></li>
+<li class="text-[12px] flex justify-between"><span>Login from Lomé</span> <span>5d ago</span></li>
+</ul>
+</div>
+</div>
+<!-- Portfolio Showcase -->
+<div class="col-span-12 bg-surface-container-lowest border border-outline-variant rounded-2xl p-6">
+<div class="flex items-center justify-between mb-6">
+<h3 class="font-headline-lg text-headline-lg flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">photo_library</span> Portfolio Verification
+                    </h3>
+<div class="flex gap-2">
+<span class="px-3 py-1 bg-surface-container-high rounded-full font-label-md text-label-md">Furniture</span>
+<span class="px-3 py-1 bg-surface-container-high rounded-full font-label-md text-label-md">Interiors</span>
+</div>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4">
+<div class="aspect-square rounded-xl overflow-hidden relative group cursor-pointer">
+<img alt="Work 1" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Close-up shot of a hand-carved mahogany coffee table with intricate traditional West African patterns. The wood glows with a rich, polished finish under soft studio lighting. This professional portfolio shot demonstrates high-end craftsmanship in a minimalist, light-mode aesthetic environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKUTEqqSsWgZIg8mbP3l0GGUsBkHOJDKVXvLDvMxbeQ-05FP-ubCHWgACM4jmF4Hd-VFXwprhElrmylOipKFFNcX8cF0_no4g9-t-KG6lmiZpTMd5FeqGS1hPG6qCs0nGTCTtlsrYynUQQVLehy7ROufxHhy7AFDNLtnhlHqr7m5FxWpg8Dk_0Tcd7jsyV0NQZZWFjyn4QZ8Qb4Q7q5M7WoRIWbYiUjctigphqDVMmKHLWO_GYtrhg_qGIsnBQvo7BKvh5H-dM1_8"/>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="material-symbols-outlined text-white">zoom_in</span>
+</div>
+</div>
+<div class="aspect-square rounded-xl overflow-hidden relative group cursor-pointer">
+<img alt="Work 2" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A modern kitchen installation featuring custom-built light oak cabinetry and floating shelves. The bright, airy kitchen has white tiled walls and marble countertops, showcasing the artisan's ability to execute contemporary furniture designs. The lighting is natural and high-key, highlighting the clean joinery." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAeIGHqib4ZTUrKknbfvBt2_xWkww2BwTCqCKAlA_Kfl0VDjF38QcpyUhnAqe5QUem7lCFHpbq9Ukas8MXMIFRW6EknZeS3FZ5eA2WvVrxwzY6j8rqwf92cbDxD0wll0cCaLTFe_H3T9QJsR6dWoIMKonbfHn04j3GbhOjCpf8vXff0aaeUxE0eMmpk9-xEc85F76-RMt-R-ha0shovWOeAcMcYjPw2cKAQdBmjuwEn0lqG_KxBCYAEYBuGMHqufh4S4DIwEHQQel4"/>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="material-symbols-outlined text-white">zoom_in</span>
+</div>
+</div>
+<div class="aspect-square rounded-xl overflow-hidden relative group cursor-pointer">
+<img alt="Work 3" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Detailed view of a dovetail joint in a handmade cedar chest. The focus is sharp on the precision of the wood connections, emphasizing the skill and reliability of the carpenter. The warm wood tones contrast beautifully against a clean, light-colored workshop background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2Zt-kMKq7SC_nHT3gxHDjf4RwIlQaqB7ueHz0gmeNXh281qReMftfAsnoPrAgRgHfWyU_A4FTj0-IbseD7R4iNe5QdXAwM2whff01vbyRkg-Xor8t1gaCs95Aqbm-sX3v2yJs0wSXmUVNMI3tPisGEuM2dfsw4g-2dKGCE-7MHfzEau3D-ve115VcA5M4eZJWbY0DGHbA6n11vC1HBk-sx7uTh_RivN-1upZJmRd6sOwaRt6aFKaHmNUSFMxC2U4_mnz-dAnSNKM"/>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="material-symbols-outlined text-white">zoom_in</span>
+</div>
+</div>
+<div class="aspect-square rounded-xl overflow-hidden relative group cursor-pointer">
+<img alt="Work 4" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A spacious living room featuring a custom-built entertainment center made of dark-stained teak. The unit is minimalist and functional, integrating perfectly with the modern decor. The shot is taken from a low angle to emphasize the scale and professional finish of the installation." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqMW-ZX1D-WJTk4ibU6S1WFUXMuqdWxhUwa_IVQUBxsal_edcA3OOhV67X46H_YEvn6WqNK7A-px4DaKSOZpwdPiYeB5FD1GMFHkfgFwDEnWhp9es41dDfFwLqAoYka3sroSd-OxQrsAFXKdhE6e_iZ_DrJmw6l0c-dV-m5CNcEepJKvyOoPaksgO3O1gMC4LuRemPf_WZP0UxdPdyVHNWkJKPxNAa65xj1PsnGTdn9A73N6pQBq_jSB1e2LJnKImDiEWNMlYFip4"/>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="material-symbols-outlined text-white">zoom_in</span>
+</div>
+</div>
+<div class="aspect-square rounded-xl bg-surface-container flex flex-col items-center justify-center gap-2 border-2 border-dashed border-outline-variant hover:border-primary transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-3xl">add_photo_alternate</span>
+<span class="font-label-md text-label-md text-on-surface-variant">View All (18)</span>
+</div>
+</div>
+</div>
+<!-- Review History -->
+<div class="col-span-12 lg:col-span-12 bg-surface-container-lowest border border-outline-variant rounded-2xl p-6">
+<h3 class="font-headline-lg text-headline-lg mb-6">Internal Review Logs</h3>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="border-b border-outline-variant">
+<th class="pb-4 font-label-lg text-label-lg text-on-surface-variant">Date</th>
+<th class="pb-4 font-label-lg text-label-lg text-on-surface-variant">Action</th>
+<th class="pb-4 font-label-lg text-label-lg text-on-surface-variant">Reviewer</th>
+<th class="pb-4 font-label-lg text-label-lg text-on-surface-variant">Comments</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr>
+<td class="py-4 font-body-md text-body-md">Oct 24, 2023</td>
+<td class="py-4 font-label-md text-label-md"><span class="bg-surface-container-high px-2 py-1 rounded">Profile Created</span></td>
+<td class="py-4 font-body-md text-body-md">System</td>
+<td class="py-4 font-body-md text-body-md text-on-surface-variant">Automated registration completed via Mobile.</td>
+</tr>
+<tr>
+<td class="py-4 font-body-md text-body-md">Oct 25, 2023</td>
+<td class="py-4 font-label-md text-label-md"><span class="bg-tertiary-container text-on-tertiary-container px-2 py-1 rounded">Documents Uploaded</span></td>
+<td class="py-4 font-body-md text-body-md">Koffi Mensah</td>
+<td class="py-4 font-body-md text-body-md text-on-surface-variant">ID Card and Trade Certificate provided for verification.</td>
+</tr>
+<tr>
+<td class="py-4 font-body-md text-body-md">Nov 01, 2023</td>
+<td class="py-4 font-label-md text-label-md"><span class="bg-secondary-container text-on-secondary-container px-2 py-1 rounded">Flagged</span></td>
+<td class="py-4 font-body-md text-body-md">Sarah J.</td>
+<td class="py-4 font-body-md text-body-md text-on-surface-variant">Image quality on ID back was low. Requested re-upload.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest dark:bg-surface-container-low w-full bottom-0 border-t border-outline-variant flex flex-col md:flex-row justify-between items-center p-stack-md ml-0 md:ml-72 mt-8">
+<p class="font-label-md text-label-md text-on-surface-variant dark:text-on-surface">© 2024 Togo Artisan Marketplace Admin Panel. All Rights Reserved.</p>
+<div class="flex gap-6 mt-4 md:mt-0">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors cursor-pointer" href="#">Support Hub</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors cursor-pointer" href="#">Privacy Policy</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors cursor-pointer" href="#">System Status</a>
+</div>
+</footer>
+<!-- Verification Modal (Hidden by default) -->
+<div class="fixed inset-0 z-[100] hidden bg-black/50 backdrop-blur-sm flex items-center justify-center p-4" id="decline-modal">
+<div class="bg-surface w-full max-w-md rounded-2xl p-6 shadow-2xl animate-in fade-in zoom-in duration-300">
+<h3 class="font-headline-lg text-headline-lg mb-4 text-error">Decline Verification</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Please select a reason for declining this artisan's verification request. An automated notification will be sent.</p>
+<form class="flex flex-col gap-4">
+<div class="flex flex-col gap-2">
+<label class="font-label-lg text-label-lg">Decline Reason</label>
+<select class="p-3 rounded-xl border border-outline-variant bg-surface-container-low focus:ring-2 focus:ring-primary focus:outline-none font-body-md text-body-md">
+<option>Invalid ID Document</option>
+<option>Certification Expired</option>
+<option>Misleading Portfolio Photos</option>
+<option>Incomplete Profile Data</option>
+<option>Other (Specify below)</option>
+</select>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-lg text-label-lg">Additional Notes</label>
+<textarea class="p-3 rounded-xl border border-outline-variant bg-surface-container-low focus:ring-2 focus:ring-primary focus:outline-none font-body-md text-body-md h-32" placeholder="Detail the specific issue..."></textarea>
+</div>
+<div class="flex gap-3 mt-4">
+<button class="flex-1 py-3 font-label-lg text-label-lg border border-outline-variant rounded-xl hover:bg-surface-container-high transition-colors" onclick="closeModal()" type="button">Cancel</button>
+<button class="flex-1 py-3 font-label-lg text-label-lg bg-error text-on-error rounded-xl hover:brightness-110 transition-colors" type="submit">Confirm Decline</button>
+</div>
+</form>
+</div>
+</div>
+<script>
+        function openDeclineModal() {
+            document.getElementById('decline-modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('decline-modal').classList.add('hidden');
+        }
+
+        // Add event listener to the Decline button
+        document.querySelector('button.text-error').addEventListener('click', openDeclineModal);
+
+        // Simple scale interaction for cards
+        document.querySelectorAll('.bento-grid > div').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.classList.add('shadow-sm');
+            });
+            card.addEventListener('mouseleave', () => {
+                card.classList.remove('shadow-sm');
+            });
+        });
+    </script>
+</body></html>

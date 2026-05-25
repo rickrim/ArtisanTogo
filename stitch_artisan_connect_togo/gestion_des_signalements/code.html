@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Moderation | Artisan Connect Admin</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Atkinson+Hyperlegible+Next:wght@400;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary": "#705d00",
+                    "on-background": "#091d2e",
+                    "secondary-fixed": "#cce5ff",
+                    "on-secondary": "#ffffff",
+                    "surface-dim": "#c9dcf3",
+                    "on-secondary-fixed-variant": "#004b73",
+                    "on-primary-container": "#94c5ee",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed-dim": "#92ccff",
+                    "on-surface": "#091d2e",
+                    "secondary": "#006397",
+                    "primary-fixed": "#cbe6ff",
+                    "inverse-surface": "#203243",
+                    "inverse-on-surface": "#e8f2ff",
+                    "surface-container-highest": "#d1e4fb",
+                    "surface-container": "#e3efff",
+                    "on-tertiary-fixed": "#221b00",
+                    "on-surface-variant": "#41474e",
+                    "on-error-container": "#93000a",
+                    "inverse-primary": "#9bccf6",
+                    "error": "#ba1a1a",
+                    "on-tertiary-container": "#4c3e00",
+                    "on-secondary-fixed": "#001d31",
+                    "tertiary-fixed": "#ffe174",
+                    "surface-container-low": "#edf4ff",
+                    "surface": "#f7f9ff",
+                    "outline-variant": "#c1c7cf",
+                    "tertiary-fixed-dim": "#e7c433",
+                    "on-error": "#ffffff",
+                    "primary": "#003b5a",
+                    "on-tertiary-fixed-variant": "#554500",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-container": "#004d77",
+                    "background": "#f7f9ff",
+                    "outline": "#72787f",
+                    "surface-variant": "#d1e4fb",
+                    "secondary-container": "#71c0fe",
+                    "surface-tint": "#2f6388",
+                    "on-primary": "#ffffff",
+                    "on-primary-fixed-variant": "#0e4b6e",
+                    "on-primary-fixed": "#001e30",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-fixed-dim": "#9bccf6",
+                    "primary-container": "#1a5276",
+                    "tertiary-container": "#caa911",
+                    "surface-container-high": "#d9eaff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter-mobile": "1rem",
+                    "stack-md": "1rem",
+                    "margin-mobile": "1.25rem",
+                    "stack-sm": "0.5rem",
+                    "stack-lg": "2rem",
+                    "touch-target": "48px"
+            },
+            "fontFamily": {
+                    "label-lg": ["Atkinson Hyperlegible Next"],
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "label-md": ["Atkinson Hyperlegible Next"],
+                    "body-lg": ["Atkinson Hyperlegible Next"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "headline-xl": ["Plus Jakarta Sans"],
+                    "body-md": ["Atkinson Hyperlegible Next"]
+            },
+            "fontSize": {
+                    "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["22px", {"lineHeight": "28px", "fontWeight": "700"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "headline-xl": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .report-card-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr auto;
+            align-items: center;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen">
+<!-- TopAppBar -->
+<header class="bg-surface w-full top-0 sticky z-50 flex justify-between items-center h-16 px-gutter-mobile md:px-stack-lg border-b border-outline-variant">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary cursor-pointer">menu</span>
+<h1 class="font-headline-lg text-headline-lg font-bold text-primary">Artisan Connect Admin</h1>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex flex-col items-end hidden md:flex">
+<span class="font-label-lg text-label-lg text-on-surface">System Admin</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Lomé District Office</span>
+</div>
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center border border-outline-variant overflow-hidden">
+<img alt="Admin Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpuideKD-cRSpzT6j2Hn4hl4wLufT8DqNO9151T58MYjOtTFV3Cep89o5SnICD_-3mlan0ZHc2G311WhvdNiHX3HeOeP338hXMMZHtQJgj1U3kAi6wQrgbtm4XJH6PCdNKNbVXjGUAg0xRmrm94KvNQ-F4znTL28eV-uRn-YAkfqLVZOU_Ey6FHfhmSRkvb01AclML4T4XPlfvBeOQV0WBOIngf9kHtl5B8FOyGQrUdBuQxG91_fxRCp5b3eOrnyTSAg8ZniRdapo"/>
+</div>
+</div>
+</header>
+<!-- NavigationDrawer (Sidebar) -->
+<aside class="hidden md:flex h-screen w-72 fixed left-0 top-0 bg-surface-container-low border-r border-outline-variant flex-col gap-stack-sm py-stack-lg mt-16">
+<div class="px-6 mb-4">
+<span class="font-headline-xl text-headline-xl text-primary block">Platform Control</span>
+</div>
+<nav class="flex flex-col gap-1 pr-4">
+<a class="text-on-surface-variant hover:bg-surface-container-highest rounded-r-full px-6 py-3 flex items-center gap-3 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-lg text-label-lg">Dashboard</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-container-highest rounded-r-full px-6 py-3 flex items-center gap-3 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">handyman</span>
+<span class="font-label-lg text-label-lg">Artisans</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-container-highest rounded-r-full px-6 py-3 flex items-center gap-3 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-lg text-label-lg">Clients</span>
+</a>
+<a class="bg-secondary-container text-on-secondary-container rounded-r-full font-bold px-6 py-3 flex items-center gap-3 duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">report</span>
+<span class="font-label-lg text-label-lg">Moderation</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-container-highest rounded-r-full px-6 py-3 flex items-center gap-3 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-label-lg text-label-lg">Transactions</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-container-highest rounded-r-full px-6 py-3 flex items-center gap-3 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">campaign</span>
+<span class="font-label-lg text-label-lg">Notifications</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-container-highest rounded-r-full px-6 py-3 flex items-center gap-3 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-lg text-label-lg">Settings</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-0 md:ml-72 p-gutter-mobile md:p-stack-lg min-h-[calc(100vh-64px)]">
+<!-- Header & Stats Section -->
+<section class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-stack-lg">
+<div>
+<h2 class="font-headline-xl text-headline-xl text-on-surface">Report Management</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Review and resolve community-flagged issues across the platform.</p>
+</div>
+<div class="flex gap-2">
+<button class="bg-surface-container-high text-primary font-label-lg px-4 py-2.5 rounded-lg flex items-center gap-2 border border-outline-variant hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined">filter_list</span>
+                    Filter Reports
+                </button>
+<button class="bg-primary text-on-primary font-label-lg px-4 py-2.5 rounded-lg flex items-center gap-2 hover:opacity-90 active:scale-95 transition-all">
+<span class="material-symbols-outlined">download</span>
+                    Export Log
+                </button>
+</div>
+</section>
+<!-- Moderation Dashboard Summary -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-stack-lg">
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant flex flex-col gap-2">
+<span class="text-on-surface-variant font-label-md">Total Pending</span>
+<div class="flex items-baseline gap-2">
+<span class="text-3xl font-bold text-on-surface">24</span>
+<span class="text-error font-label-md">+5 today</span>
+</div>
+</div>
+<div class="bg-error-container p-6 rounded-xl border border-error/20 flex flex-col gap-2">
+<span class="text-on-error-container font-label-md">Critical (Scam/Harassment)</span>
+<div class="flex items-baseline gap-2">
+<span class="text-3xl font-bold text-on-error-container">08</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant flex flex-col gap-2">
+<span class="text-on-surface-variant font-label-md">Avg. Response Time</span>
+<div class="flex items-baseline gap-2">
+<span class="text-3xl font-bold text-on-surface">4.2h</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant flex flex-col gap-2">
+<span class="text-on-surface-variant font-label-md">Resolved (MTD)</span>
+<div class="flex items-baseline gap-2">
+<span class="text-3xl font-bold text-on-surface">142</span>
+</div>
+</div>
+</div>
+<!-- Reports List -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden">
+<!-- Table Header -->
+<div class="hidden md:grid report-card-grid px-6 py-4 bg-surface-container-low border-b border-outline-variant">
+<span class="font-label-lg text-label-lg text-on-surface-variant">Report Type &amp; ID</span>
+<span class="font-label-lg text-label-lg text-on-surface-variant">Entities Involved</span>
+<span class="font-label-lg text-label-lg text-on-surface-variant">Status &amp; Priority</span>
+<span class="font-label-lg text-label-lg text-on-surface-variant text-right">Actions</span>
+</div>
+<!-- List Item 1 (High Priority / Scam) -->
+<div class="group border-b border-outline-variant last:border-b-0 hover:bg-surface-container-low transition-colors duration-200">
+<div class="p-6 md:grid report-card-grid gap-4">
+<!-- Report Column -->
+<div class="flex flex-col gap-1 mb-4 md:mb-0">
+<div class="flex items-center gap-2">
+<span class="px-2 py-1 bg-error-container text-on-error-container text-[10px] font-bold rounded uppercase tracking-wider">Scam</span>
+<span class="font-label-md text-label-md text-on-surface-variant">#REP-9021</span>
+</div>
+<h3 class="font-body-lg text-body-lg font-bold text-on-surface">Possible Fake Portfolio</h3>
+<p class="font-label-md text-label-md text-outline">Reported 45 mins ago</p>
+</div>
+<!-- Entity Column -->
+<div class="flex flex-col gap-3 mb-4 md:mb-0">
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-on-surface-variant w-16">Reporter:</span>
+<div class="flex items-center gap-2 bg-surface-container p-1 pr-3 rounded-full border border-outline-variant">
+<img alt="User Avatar" class="w-6 h-6 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGyMbl8n_7axrd-RtTmBmF3Z2Cb6RDOQKxLx-DIguFKeTCFuXeLEE4Z0tQV-EmaAVSTMgn-v9NZZDWM4kY0b120vntLI42zGslIfXV8xGBgWPP7ms29LFoqYh2hzeuFg0jXC9gSffByXRlTXuvXE1S3ihx5ab9j68vsBAVxWNYGNK2_-Ohx3zCTdanTK9A2aATrgNWredZaYiiHnta6mueCpWV17S-oNP42eJkg-CGFekmboiN8SIf3Dsnas85oV_RYmJK3XWB3bs"/>
+<span class="font-label-md text-on-surface">Koffi A.</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-on-surface-variant w-16">Target:</span>
+<div class="flex items-center gap-2 bg-tertiary-fixed p-1 pr-3 rounded-full border border-tertiary/20">
+<img alt="Artisan Avatar" class="w-6 h-6 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFTpqo56sgzCiJFbYw-D_nKbanUutDF9lrDNqPg_TjCRcJ7BrX08sh38lSKWr8mC1LNsiiksf-AA57MJI8ic_Ty_ZaWiMGTB_aD-dFuesrzxVLoGmc28AKCXbMqFiEz-gpWGx6QXlNigDtLUWwxNAvz-47q_-8Mg-BN8SByYoGiEqfPuoqWvjfCSKmd1JWt93_rjyxYdZh5IVswo8_hQKhJc6UT-_nqQCwFXvY5HhYVZt3qLLuO_HvaIAv4Qe71InZQx0sRDABBV8"/>
+<span class="font-label-md text-on-tertiary-fixed">Expert Woodwork</span>
+</div>
+</div>
+</div>
+<!-- Status Column -->
+<div class="flex flex-col gap-2 mb-4 md:mb-0">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-error animate-pulse"></div>
+<span class="font-label-lg text-label-lg text-on-surface font-bold uppercase">Open</span>
+</div>
+<span class="text-error font-label-md flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">priority_high</span>
+                            Immediate Review Required
+                        </span>
+</div>
+<!-- Actions Column -->
+<div class="flex justify-end gap-2">
+<button class="p-3 text-secondary hover:bg-secondary-fixed rounded-lg transition-colors border border-transparent hover:border-secondary-fixed-dim" title="Contact Parties">
+<span class="material-symbols-outlined">chat</span>
+</button>
+<button class="p-3 text-on-surface-variant hover:bg-surface-container-highest rounded-lg transition-colors" title="Investigate">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+<button class="bg-primary text-on-primary font-label-lg px-4 py-2 rounded-lg hover:opacity-90 active:scale-95 transition-all">
+                            Take Action
+                        </button>
+</div>
+</div>
+</div>
+<!-- List Item 2 (Medium / Quality) -->
+<div class="group border-b border-outline-variant last:border-b-0 hover:bg-surface-container-low transition-colors duration-200">
+<div class="p-6 md:grid report-card-grid gap-4">
+<div class="flex flex-col gap-1 mb-4 md:mb-0">
+<div class="flex items-center gap-2">
+<span class="px-2 py-1 bg-surface-container-highest text-on-surface-variant text-[10px] font-bold rounded uppercase tracking-wider">Poor Quality</span>
+<span class="font-label-md text-label-md text-on-surface-variant">#REP-8845</span>
+</div>
+<h3 class="font-body-lg text-body-lg font-bold text-on-surface">Unfinished Masonry Work</h3>
+<p class="font-label-md text-label-md text-outline">Reported 3 hours ago</p>
+</div>
+<div class="flex flex-col gap-3 mb-4 md:mb-0">
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-on-surface-variant w-16">Reporter:</span>
+<div class="flex items-center gap-2 bg-surface-container p-1 pr-3 rounded-full border border-outline-variant">
+<img alt="User Avatar" class="w-6 h-6 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7cPuPi33nN2ye0Q7sZnHNX1KuHM0Sazh3fzVX9B_4zP0Ee6Z0d5_o58ew52Y_DccWtrELMVpkKrDOwEyHN6ALA7E2yvyMoFZqISHZYz6WSiNoPFHxnq8CFUz-Kyo_lh5kle0lCPaHUgmoB4lKgxQlqof4DDvEhJ0kk9Xh_58q6gNPL6fwnW86cx17qArOoaAkd2uxadLdeVPlkmBSdgrqfrx2nvrNuRU68RogH8bjSeQSct64MDrW8CKG6m5M4k6EyUM-SiRmalw"/>
+<span class="font-label-md text-on-surface">Amivi L.</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-on-surface-variant w-16">Target:</span>
+<div class="flex items-center gap-2 bg-surface-container p-1 pr-3 rounded-full border border-outline-variant">
+<img alt="Artisan Avatar" class="w-6 h-6 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWB0OG-w-KvEr_r8zVp0ngqQz6OLau5V-g5hSg8UsZEpaGwa6NoPwunVybo4-HHxnx8WYwTkmziPQOl8MJaLVy8r0AoqfB6eOBDVMRVAPD7Zcd8lGX_AV4PALeraNCwvLrciUG40mj7sXAanXg1lUemn0d6S0GU-4qgfkbpj7hymyGrn-Z38gEaXl49PNfq9OXsGQkGfpizShOclKmF5y5bqYBxa2cfayBSr66lkFu9d8acgvF7t-3lhGSLGM5ue3AAP0MRmiGN2k"/>
+<span class="font-label-md text-on-surface">Kodjo T.</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-2 mb-4 md:mb-0">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+<span class="font-label-lg text-label-lg text-on-surface-variant uppercase">Under Review</span>
+</div>
+</div>
+<div class="flex justify-end gap-2">
+<button class="p-3 text-secondary hover:bg-secondary-fixed rounded-lg transition-colors" title="Contact Parties">
+<span class="material-symbols-outlined">chat</span>
+</button>
+<button class="p-3 text-on-surface-variant hover:bg-surface-container-highest rounded-lg transition-colors" title="Investigate">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+<button class="bg-primary text-on-primary font-label-lg px-4 py-2 rounded-lg hover:opacity-90 active:scale-95 transition-all">
+                            Resolve
+                        </button>
+</div>
+</div>
+</div>
+<!-- List Item 3 (Low / Harassment) -->
+<div class="group border-b border-outline-variant last:border-b-0 hover:bg-surface-container-low transition-colors duration-200">
+<div class="p-6 md:grid report-card-grid gap-4">
+<div class="flex flex-col gap-1 mb-4 md:mb-0">
+<div class="flex items-center gap-2">
+<span class="px-2 py-1 bg-error-container text-on-error-container text-[10px] font-bold rounded uppercase tracking-wider">Harassment</span>
+<span class="font-label-md text-label-md text-on-surface-variant">#REP-8712</span>
+</div>
+<h3 class="font-body-lg text-body-lg font-bold text-on-surface">Aggressive Language in Chat</h3>
+<p class="font-label-md text-label-md text-outline">Reported 1 day ago</p>
+</div>
+<div class="flex flex-col gap-3 mb-4 md:mb-0">
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-on-surface-variant w-16">Reporter:</span>
+<div class="flex items-center gap-2 bg-surface-container p-1 pr-3 rounded-full border border-outline-variant">
+<img alt="Artisan Avatar" class="w-6 h-6 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuABR3LgWsA_Gcnd_RQ-824quUtnFjjUOy2m5noY1yncAcIn4X5ko3Ld2aTNfYKW5r3V_AFy9TBm7J1jpXRhHeXDljQMplAZeYxTqcUfBnwCeXbxwIv1SAVY_A2A8ILS7Rpn6SQJrWOp5cs6Bsy6qjkE5uhVBelqLUSlbWkJM63XoQQnviTdt0z5ZC5fGVmJEEYBOxAys02jFdMYeMSsEO0Xfyn6qoylOFP8hIE14Utq0jsXfxkJuqEBdJGMedu5ZRSptrL_k1mtn7c"/>
+<span class="font-label-md text-on-surface">Abra K.</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-on-surface-variant w-16">Target:</span>
+<div class="flex items-center gap-2 bg-surface-container p-1 pr-3 rounded-full border border-outline-variant">
+<img alt="User Avatar" class="w-6 h-6 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEtP3VP6I1PGCZYzYSD146sA9Xas3us_OoUWTGW1GGyMChoO5kJqtYY-OXQZGpBAn0svJKqtlke8EY-7RhpN0N0-Zz4rsP6KvqA-um08diDBYb5nLC95hlZlLrC862dKp4eH3C2aLJ7rijixcnk1f7vlc_GoO_NhwXKo-ipXEZvbNG-Q2qgrb-rxekCCwKhAKsmeBBSqurxI_PQlwVitkgxSPGonX8HYnuY7PjdLicOxoE6tnonKZpMapU5h1pVQCfH-5N_J4oRZw"/>
+<span class="font-label-md text-on-surface">John D.</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-2 mb-4 md:mb-0">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-outline"></div>
+<span class="font-label-lg text-label-lg text-on-surface-variant uppercase">Resolved</span>
+</div>
+<span class="text-on-surface-variant font-label-md flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">check_circle</span>
+                            Account Suspended (3d)
+                        </span>
+</div>
+<div class="flex justify-end gap-2">
+<button class="p-3 text-on-surface-variant opacity-50 cursor-not-allowed" disabled="" title="Contact Parties">
+<span class="material-symbols-outlined">chat</span>
+</button>
+<button class="p-3 text-on-surface-variant hover:bg-surface-container-highest rounded-lg transition-colors" title="Investigate">
+<span class="material-symbols-outlined">history</span>
+</button>
+<button class="outline outline-1 outline-outline text-on-surface-variant font-label-lg px-4 py-2 rounded-lg hover:bg-surface-container-high transition-all">
+                            View Logs
+                        </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Pagination -->
+<div class="mt-8 flex justify-between items-center bg-surface-container-lowest p-4 rounded-xl border border-outline-variant">
+<span class="font-label-md text-label-md text-on-surface-variant">Showing 3 of 24 reports</span>
+<div class="flex gap-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant text-on-surface-variant hover:bg-surface-container-high disabled:opacity-30" disabled="">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg bg-primary text-on-primary font-bold">1</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant text-on-surface-variant hover:bg-surface-container-high">2</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant text-on-surface-variant hover:bg-surface-container-high">3</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant text-on-surface-variant hover:bg-surface-container-high">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest w-full bottom-0 border-t border-outline-variant flex flex-col md:flex-row justify-between items-center p-stack-md ml-0 md:ml-72">
+<div class="flex flex-col items-center md:items-start mb-4 md:mb-0">
+<span class="font-label-lg text-label-lg font-semibold text-on-surface">Artisan Connect Moderation</span>
+<span class="font-label-md text-label-md text-on-surface-variant">© 2024 Togo Artisan Marketplace Admin Panel. All Rights Reserved.</span>
+</div>
+<div class="flex gap-stack-md">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">Support Hub</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">System Status</a>
+</div>
+</footer>
+<!-- Atmosphere Micro-interaction -->
+<script>
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('mousedown', () => {
+                button.style.transform = 'scale(0.96)';
+            });
+            button.addEventListener('mouseup', () => {
+                button.style.transform = 'scale(1)';
+            });
+            button.addEventListener('mouseleave', () => {
+                button.style.transform = 'scale(1)';
+            });
+        });
+
+        // Search highlight simulation (Atmospheric)
+        const rows = document.querySelectorAll('.group');
+        rows.forEach(row => {
+            row.addEventListener('mouseenter', () => {
+                row.style.boxShadow = '0 10px 25px -5px rgba(0, 0, 0, 0.05)';
+            });
+            row.addEventListener('mouseleave', () => {
+                row.style.boxShadow = 'none';
+            });
+        });
+    </script>
+</body></html>

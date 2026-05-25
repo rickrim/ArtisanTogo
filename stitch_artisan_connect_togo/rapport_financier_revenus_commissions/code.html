@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Financial Report Dashboard | Artisan Connect Admin</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;family=Atkinson+Hyperlegible+Next:wght@400;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#705d00",
+                        "on-background": "#091d2e",
+                        "secondary-fixed": "#cce5ff",
+                        "on-secondary": "#ffffff",
+                        "surface-dim": "#c9dcf3",
+                        "on-secondary-fixed-variant": "#004b73",
+                        "on-primary-container": "#94c5ee",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#92ccff",
+                        "on-surface": "#091d2e",
+                        "secondary": "#006397",
+                        "primary-fixed": "#cbe6ff",
+                        "inverse-surface": "#203243",
+                        "inverse-on-surface": "#e8f2ff",
+                        "surface-container-highest": "#d1e4fb",
+                        "surface-container": "#e3efff",
+                        "on-tertiary-fixed": "#221b00",
+                        "on-surface-variant": "#41474e",
+                        "on-error-container": "#93000a",
+                        "inverse-primary": "#9bccf6",
+                        "error": "#ba1a1a",
+                        "on-tertiary-container": "#4c3e00",
+                        "on-secondary-fixed": "#001d31",
+                        "tertiary-fixed": "#ffe174",
+                        "surface-container-low": "#edf4ff",
+                        "surface": "#f7f9ff",
+                        "outline-variant": "#c1c7cf",
+                        "tertiary-fixed-dim": "#e7c433",
+                        "on-error": "#ffffff",
+                        "primary": "#003b5a",
+                        "on-tertiary-fixed-variant": "#554500",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-container": "#004d77",
+                        "background": "#f7f9ff",
+                        "outline": "#72787f",
+                        "surface-variant": "#d1e4fb",
+                        "secondary-container": "#71c0fe",
+                        "surface-tint": "#2f6388",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed-variant": "#0e4b6e",
+                        "on-primary-fixed": "#001e30",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed-dim": "#9bccf6",
+                        "primary-container": "#1a5276",
+                        "tertiary-container": "#caa911",
+                        "surface-container-high": "#d9eaff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter-mobile": "1rem",
+                        "stack-md": "1rem",
+                        "margin-mobile": "1.25rem",
+                        "stack-sm": "0.5rem",
+                        "stack-lg": "2rem",
+                        "touch-target": "48px"
+                    },
+                    "fontFamily": {
+                        "label-lg": ["Atkinson Hyperlegible Next"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "label-md": ["Atkinson Hyperlegible Next"],
+                        "body-lg": ["Atkinson Hyperlegible Next"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "headline-xl": ["Plus Jakarta Sans"],
+                        "body-md": ["Atkinson Hyperlegible Next"]
+                    },
+                    "fontSize": {
+                        "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["22px", {"lineHeight": "28px", "fontWeight": "700"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "headline-xl": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .chart-bar {
+            transition: height 1s ease-out;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface-container-highest w-full top-0 sticky border-b border-outline-variant dark:border-outline z-50">
+<div class="flex justify-between items-center h-16 px-gutter-mobile md:px-stack-lg">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim cursor-pointer active:scale-95" data-icon="menu">menu</span>
+<h1 class="font-headline-lg text-headline-lg font-bold text-primary dark:text-primary-fixed-dim">Artisan Connect Admin</h1>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex gap-4">
+<span class="font-label-lg text-label-lg text-primary font-bold cursor-pointer transition-colors hover:bg-surface-container-low">Financials</span>
+<span class="font-label-lg text-label-lg text-on-surface-variant cursor-pointer transition-colors hover:bg-surface-container-low">Reports</span>
+</div>
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-bold overflow-hidden cursor-pointer active:scale-95">
+<img alt="Admin Profile" data-alt="A professional headshot of a female administrator with a warm and confident expression, set against a minimalist studio background with soft directional lighting. She is wearing corporate attire in a deep navy blue, reflecting the platform's primary brand color. The photographic style is crisp and high-definition, emphasizing trust and reliability in a professional business environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHRVRaV2zEKc8j00jnpsZGxm627QV4zZ1o7ajCfEEGM76ImG8Y2P5UeEWnHl1fTUgDIwwEt0gupdCKpZvHKfV2_pyi3Gwt4P4qll9kfD-Xal6In0tqSjROUwPGUIkZwiYpxqgwu4E-MoTEMMdHH43Zj0qz6KVrAQl1K6RjtXE5cQLdav3eGmFKGBRkx5XQRozIoSRCYX5eIpchcPXdNii5xQWiVD8nSi-bSjVCnCkcGRS0CVyhYpErY8dEscW-rxw9a1zKoDODO8w"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Sidebar NavigationDrawer -->
+<aside class="hidden md:flex flex-col gap-stack-sm py-stack-lg h-screen w-72 fixed left-0 top-0 bg-surface-container-low dark:bg-surface-container-lowest border-r border-outline-variant dark:border-outline z-40 mt-16">
+<div class="px-6 mb-6">
+<h2 class="font-headline-xl text-headline-xl text-primary">Platform Control</h2>
+</div>
+<nav class="flex flex-col">
+<a class="flex items-center gap-4 text-on-surface-variant hover:bg-surface-container-highest rounded-r-full px-6 py-3 duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-lg text-label-lg">Dashboard</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant hover:bg-surface-container-highest rounded-r-full px-6 py-3 duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="handyman">handyman</span>
+<span class="font-label-lg text-label-lg">Artisans</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant hover:bg-surface-container-highest rounded-r-full px-6 py-3 duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-label-lg text-label-lg">Clients</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant hover:bg-surface-container-highest rounded-r-full px-6 py-3 duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="report">report</span>
+<span class="font-label-lg text-label-lg">Moderation</span>
+</a>
+<a class="flex items-center gap-4 bg-secondary-container text-on-secondary-container rounded-r-full font-bold px-6 py-3 duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="font-label-lg text-label-lg">Transactions</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant hover:bg-surface-container-highest rounded-r-full px-6 py-3 duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="campaign">campaign</span>
+<span class="font-label-lg text-label-lg">Notifications</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant hover:bg-surface-container-highest rounded-r-full px-6 py-3 duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-lg text-label-lg">Settings</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content Canvas -->
+<main class="md:ml-72 p-gutter-mobile md:p-stack-lg min-h-screen">
+<div class="max-w-7xl mx-auto space-y-stack-lg">
+<!-- Header Section -->
+<section class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+<div>
+<h2 class="font-headline-xl text-headline-xl text-on-surface">Financial Health Overview</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Real-time revenue tracking and artisan payout management for Togo Marketplace.</p>
+</div>
+<div class="flex gap-2">
+<button class="flex items-center gap-2 bg-surface border border-outline px-4 py-2 rounded-lg font-label-lg text-label-lg hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+                        Last 30 Days
+                    </button>
+<button class="bg-primary text-on-primary px-6 py-2 rounded-lg font-label-lg text-label-lg hover:opacity-90 active:scale-95 transition-all">
+                        Export Report
+                    </button>
+</div>
+</section>
+<!-- Key Financial Metrics (Bento Grid) -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-stack-md">
+<div class="bg-surface-container-lowest border border-outline-variant p-6 rounded-xl flex flex-col justify-between group hover:border-primary transition-all">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-primary bg-primary-fixed p-3 rounded-lg" data-icon="payments">payments</span>
+<span class="text-green-600 bg-green-50 px-2 py-1 rounded text-label-md font-label-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="trending_up">trending_up</span> 12.5%
+                        </span>
+</div>
+<div class="mt-8">
+<p class="font-label-lg text-label-lg text-on-surface-variant">Total Revenue</p>
+<h3 class="font-headline-xl text-headline-xl text-on-surface">4,285,000 CFA</h3>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant p-6 rounded-xl flex flex-col justify-between group hover:border-secondary transition-all">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-secondary bg-secondary-fixed p-3 rounded-lg" data-icon="account_balance">account_balance</span>
+<span class="text-green-600 bg-green-50 px-2 py-1 rounded text-label-md font-label-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="trending_up">trending_up</span> 8.2%
+                        </span>
+</div>
+<div class="mt-8">
+<p class="font-label-lg text-label-lg text-on-surface-variant">Commission Revenue (10%)</p>
+<h3 class="font-headline-xl text-headline-xl text-on-surface">428,500 CFA</h3>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant p-6 rounded-xl flex flex-col justify-between group hover:border-tertiary transition-all">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-tertiary bg-tertiary-fixed p-3 rounded-lg" data-icon="handshake">handshake</span>
+<span class="text-blue-600 bg-blue-50 px-2 py-1 rounded text-label-md font-label-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="check_circle">check_circle</span> Stable
+                        </span>
+</div>
+<div class="mt-8">
+<p class="font-label-lg text-label-lg text-on-surface-variant">Artisan Payouts</p>
+<h3 class="font-headline-xl text-headline-xl text-on-surface">3,856,500 CFA</h3>
+</div>
+</div>
+</section>
+<!-- Revenue Trend Chart -->
+<section class="bg-surface-container-lowest border border-outline-variant p-stack-lg rounded-xl">
+<div class="flex justify-between items-center mb-8">
+<h3 class="font-headline-lg text-headline-lg text-on-surface">Monthly Revenue Trends</h3>
+<div class="flex gap-4">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-primary"></div>
+<span class="font-label-md text-label-md">Total Revenue</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-secondary-container"></div>
+<span class="font-label-md text-label-md">Commission</span>
+</div>
+</div>
+</div>
+<div class="h-64 flex items-end justify-between gap-2 md:gap-4 px-4 border-b border-outline-variant">
+<!-- Bar Chart Implementation -->
+<div class="flex-1 flex flex-col items-center group relative">
+<div class="w-full max-w-[40px] flex flex-col justify-end gap-1 h-full">
+<div class="bg-secondary-container rounded-t w-full h-[20%] chart-bar"></div>
+<div class="bg-primary rounded-t w-full h-[60%] chart-bar"></div>
+</div>
+<span class="mt-2 font-label-md text-label-md text-on-surface-variant">Jan</span>
+</div>
+<div class="flex-1 flex flex-col items-center group relative">
+<div class="w-full max-w-[40px] flex flex-col justify-end gap-1 h-full">
+<div class="bg-secondary-container rounded-t w-full h-[25%] chart-bar"></div>
+<div class="bg-primary rounded-t w-full h-[75%] chart-bar"></div>
+</div>
+<span class="mt-2 font-label-md text-label-md text-on-surface-variant">Feb</span>
+</div>
+<div class="flex-1 flex flex-col items-center group relative">
+<div class="w-full max-w-[40px] flex flex-col justify-end gap-1 h-full">
+<div class="bg-secondary-container rounded-t w-full h-[18%] chart-bar"></div>
+<div class="bg-primary rounded-t w-full h-[55%] chart-bar"></div>
+</div>
+<span class="mt-2 font-label-md text-label-md text-on-surface-variant">Mar</span>
+</div>
+<div class="flex-1 flex flex-col items-center group relative">
+<div class="w-full max-w-[40px] flex flex-col justify-end gap-1 h-full">
+<div class="bg-secondary-container rounded-t w-full h-[30%] chart-bar"></div>
+<div class="bg-primary rounded-t w-full h-[85%] chart-bar"></div>
+</div>
+<span class="mt-2 font-label-md text-label-md text-on-surface-variant">Apr</span>
+</div>
+<div class="flex-1 flex flex-col items-center group relative">
+<div class="w-full max-w-[40px] flex flex-col justify-end gap-1 h-full">
+<div class="bg-secondary-container rounded-t w-full h-[22%] chart-bar"></div>
+<div class="bg-primary rounded-t w-full h-[70%] chart-bar"></div>
+</div>
+<span class="mt-2 font-label-md text-label-md text-on-surface-variant">May</span>
+</div>
+<div class="flex-1 flex flex-col items-center group relative">
+<div class="w-full max-w-[40px] flex flex-col justify-end gap-1 h-full">
+<div class="bg-secondary-container rounded-t w-full h-[28%] chart-bar"></div>
+<div class="bg-primary rounded-t w-full h-[90%] chart-bar"></div>
+</div>
+<span class="mt-2 font-label-md text-label-md text-on-surface-variant">Jun</span>
+</div>
+</div>
+</section>
+<!-- Table: Breakdown by Artisan Category -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden">
+<div class="p-6 border-b border-outline-variant flex justify-between items-center bg-surface-container-low">
+<h3 class="font-headline-lg text-headline-lg text-on-surface">Revenue by Category</h3>
+<div class="relative w-full max-w-xs">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant" data-icon="search">search</span>
+<input class="w-full pl-10 pr-4 py-2 border border-outline-variant rounded-lg bg-surface focus:ring-2 focus:ring-primary outline-none font-body-md text-body-md" placeholder="Search categories..." type="text"/>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-surface-container-high font-label-lg text-label-lg text-on-surface-variant">
+<th class="p-4">Category</th>
+<th class="p-4 text-right">Active Artisans</th>
+<th class="p-4 text-right">Total Sales</th>
+<th class="p-4 text-right">Commission</th>
+<th class="p-4 text-right">Growth</th>
+<th class="p-4"></th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md">
+<tr class="border-b border-outline-variant hover:bg-surface-container-low transition-colors">
+<td class="p-4 flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-primary-container/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="chair">chair</span>
+</div>
+<span class="font-semibold">Carpentry &amp; Furniture</span>
+</td>
+<td class="p-4 text-right">142</td>
+<td class="p-4 text-right">1,240,000 CFA</td>
+<td class="p-4 text-right">124,000 CFA</td>
+<td class="p-4 text-right text-green-600 font-bold">+18.4%</td>
+<td class="p-4 text-right">
+<span class="material-symbols-outlined cursor-pointer hover:text-primary" data-icon="chevron_right">chevron_right</span>
+</td>
+</tr>
+<tr class="border-b border-outline-variant hover:bg-surface-container-low transition-colors">
+<td class="p-4 flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-secondary-container/20 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" data-icon="apparel">apparel</span>
+</div>
+<span class="font-semibold">Tailoring &amp; Textiles</span>
+</td>
+<td class="p-4 text-right">215</td>
+<td class="p-4 text-right">980,000 CFA</td>
+<td class="p-4 text-right">98,000 CFA</td>
+<td class="p-4 text-right text-green-600 font-bold">+12.1%</td>
+<td class="p-4 text-right">
+<span class="material-symbols-outlined cursor-pointer hover:text-primary" data-icon="chevron_right">chevron_right</span>
+</td>
+</tr>
+<tr class="border-b border-outline-variant hover:bg-surface-container-low transition-colors">
+<td class="p-4 flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-tertiary-container/20 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined" data-icon="plumbing">plumbing</span>
+</div>
+<span class="font-semibold">Metal Work &amp; Welding</span>
+</td>
+<td class="p-4 text-right">88</td>
+<td class="p-4 text-right">765,000 CFA</td>
+<td class="p-4 text-right">76,500 CFA</td>
+<td class="p-4 text-right text-error font-bold">-4.2%</td>
+<td class="p-4 text-right">
+<span class="material-symbols-outlined cursor-pointer hover:text-primary" data-icon="chevron_right">chevron_right</span>
+</td>
+</tr>
+<tr class="border-b border-outline-variant hover:bg-surface-container-low transition-colors">
+<td class="p-4 flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-primary-container/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="home_repair_service">home_repair_service</span>
+</div>
+<span class="font-semibold">Construction Services</span>
+</td>
+<td class="p-4 text-right">120</td>
+<td class="p-4 text-right">1,300,000 CFA</td>
+<td class="p-4 text-right">130,000 CFA</td>
+<td class="p-4 text-right text-green-600 font-bold">+22.5%</td>
+<td class="p-4 text-right">
+<span class="material-symbols-outlined cursor-pointer hover:text-primary" data-icon="chevron_right">chevron_right</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-4 bg-surface-container-lowest flex justify-between items-center">
+<span class="font-label-md text-label-md text-on-surface-variant">Showing 4 of 12 categories</span>
+<div class="flex gap-2">
+<button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant hover:bg-surface-container-high transition-all">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant hover:bg-surface-container-high transition-all">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant hover:bg-surface-container-high transition-all">3</button>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest dark:bg-surface-container-low w-full bottom-0 border-t border-outline-variant">
+<div class="flex flex-col md:flex-row justify-between items-center p-stack-md ml-0 md:ml-72">
+<p class="font-label-md text-label-md text-on-surface-variant dark:text-on-surface">© 2024 Togo Artisan Marketplace Admin Panel. All Rights Reserved.</p>
+<div class="flex gap-stack-md mt-4 md:mt-0">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors cursor-pointer" href="#">Support Hub</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors cursor-pointer" href="#">Privacy Policy</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors cursor-pointer" href="#">System Status</a>
+</div>
+</div>
+</footer>
+<script>
+        // Simple Chart Interaction Animation
+        window.addEventListener('DOMContentLoaded', () => {
+            const bars = document.querySelectorAll('.chart-bar');
+            bars.forEach(bar => {
+                const finalHeight = bar.style.height;
+                bar.style.height = '0%';
+                setTimeout(() => {
+                    bar.style.height = finalHeight;
+                }, 100);
+            });
+        });
+    </script>
+</body></html>

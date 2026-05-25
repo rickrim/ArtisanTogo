@@ -1,0 +1,614 @@
+﻿
+
+
+
+
+CAHIER DES CHARGES
+Application Mobile
+ArtisanConnect
+
+Mise en relation Artisans & Clients au Togo
+
+
+Version
+1.0
+Date
+Mai 2026
+Statut
+Document initial
+Auteur
+Equipe Projet ArtisanConnect
+Plateforme cible
+Android & iOS (React Native)
+Pays cible
+Togo
+
+
+
+Document confidentiel - Usage interne
+
+TABLE DES MATIERES
+
+1.  PRESENTATION DU PROJET
+  1.1  Contexte et Problematique
+  1.2  Objectifs du Projet
+  1.3  Perimetre du Projet
+  1.4  Public Cible
+2.  DESCRIPTION FONCTIONNELLE DETAILLEE
+  2.1  Module 1 - Authentification
+  2.2  Module 2 - Profil Artisan
+  2.3  Module 3 - Recherche et Decouverte
+  2.4  Module 4 - Messagerie et Chat
+  2.5  Module 5 - Prise de Rendez-vous
+  2.6  Module 6 - Paiement Integre
+  2.7  Module 7 - Notation et Avis
+  2.8  Module 8 - Tableau de Bord Artisan
+  2.9  Module 9 - Administration
+3.  EXIGENCES NON FONCTIONNELLES
+4.  ARCHITECTURE TECHNIQUE
+5.  MAQUETTES FONCTIONNELLES
+6.  MODELE ECONOMIQUE
+7.  PLANNING PREVISIONNEL
+8.  BUDGET ESTIMATIF
+9.  RISQUES ET MITIGATION
+10.  GLOSSAIRE
+
+1. PRESENTATION DU PROJET
+1.1 Contexte et Problematique
+Au Togo, comme dans de nombreux pays d'Afrique subsaharienne, le secteur de l'artisanat constitue une part significative de l'economie informelle. Des milliers de tailleurs, plombiers, soudeurs, cordonniers, electriciens et autres artisans exercent leurs metiers sans visibilite numerique suffisante.
+
+La population fait face a plusieurs difficultes majeures :
+    • Absence de repertoire centralise et fiable des artisans locaux
+    • Difficulte a evaluer la qualite des prestations avant de recourir a un artisan
+    • Manque de transparence sur les tarifs pratiques
+    • Perte de temps pour localiser physiquement un artisan disponible
+    • Absence de traçabilite des prestations et des paiements
+
+De leur cote, les artisans souffrent de :
+    • Faible visibilite et difficulte d'acquisition de nouveaux clients
+    • Dependance aux reseaux de proximite et au bouche-a-oreille
+    • Absence d'outils de gestion de leur activite et de leur agenda
+    • Difficultes a formaliser leurs prestations et a securiser les paiements
+1.2 Objectifs du Projet
+    • Connecter efficacement les artisans locaux avec les clients qui ont besoin de leurs services
+    • Offrir une plateforme de confiance avec verification des profils et systeme de notation
+    • Permettre la communication directe via un chat integre
+    • Faciliter la prise de rendez-vous et la gestion des interventions
+    • Integrer un systeme de paiement mobile via TMoney et Moov Money (Flooz)
+    • Valoriser et digitaliser le secteur artisanal togolais
+1.3 Perimetre du Projet
+La version 1.0 (MVP) couvre :
+    • Une application mobile Android et iOS
+    • Un back-office web d'administration
+    • Les villes principales du Togo (Lome en priorite, puis extension progressive)
+    • Metiers vises : tailleur, plombier, soudeur, electricien, cordonnier, menuisier, mecanicien, peintre, coiffeur
+
+Hors perimetre version 1.0 : livraison a domicile, vente de produits physiques, extension internationale.
+1.4 Public Cible
+
+Profil
+Description
+Besoins principaux
+Artisans
+Tailleurs, plombiers, soudeurs, electriciens... au Togo
+Visibilite, nouveaux clients, gestion agenda, paiements securises
+Clients particuliers
+Population generale ayant besoin de services artisanaux
+Trouver rapidement un artisan fiable, connaitre les tarifs, payer facilement
+PME / Entreprises
+Petites entreprises ayant des besoins recurrents en artisanat
+Partenariats reguliers, facturation, historique des prestations
+
+2. DESCRIPTION FONCTIONNELLE DETAILLEE
+Module 1 : Authentification et Gestion des Comptes
+1.1 Types de comptes
+    • Compte Artisan : professionnel proposant des services
+    • Compte Client : utilisateur cherchant des services
+    • Compte Administrateur : equipe de gestion de la plateforme
+1.2 Inscription
+    • Inscription via numero de telephone togolais uniquement (pas d'email obligatoire)
+    • Validation par code OTP envoye par SMS (valide 10 minutes)
+    • Choix du type de compte : Artisan ou Client
+    • Renseignement du nom complet et de la ville
+    • Pour les artisans : selection du ou des metiers exerces
+1.3 Connexion
+    • Connexion par numero de telephone + OTP
+    • Option "Se souvenir de moi" (session de 30 jours)
+    • Deconnexion manuelle disponible
+Module 2 : Profil Artisan
+2.1 Informations obligatoires
+    • Nom complet et photo de profil
+    • Metier(s) exerce(s) (liste predefined + champ libre)
+    • Numero de telephone (visible ou masque selon preference)
+    • Zone/quartier d'intervention et ville principale
+2.2 Informations complementaires
+    • Description de l'activite et de l'experience (max 500 caracteres)
+    • Galerie photos de realisations (max 10 photos, 5 Mo par photo)
+    • Tarifs indicatifs par type de prestation
+    • Horaires de disponibilite (jours et plages horaires)
+    • Rayon d'intervention en km
+2.3 Indicateurs de performance
+    • Note moyenne (1 a 5 etoiles) et nombre d'avis recus
+    • Nombre de prestations effectuees via la plateforme
+    • Badge "Verifie" pour les artisans ayant fourni des justificatifs
+    • Taux de reponse : Rapide / Moyen / Lent
+Module 3 : Recherche et Decouverte
+3.1 Recherche par metier
+    • Barre de recherche avec autocompletion
+    • Categories visuelles avec icones : Plomberie, Couture, Electricite...
+3.2 Geolocalisation
+    • Detection automatique de la position du client (avec permission)
+    • Affichage des artisans dans un rayon parametrable (1 km a 20 km)
+    • Carte interactive (OpenStreetMap) avec marqueurs des artisans disponibles
+    • Calcul de la distance artisan-client en temps reel
+3.3 Filtres et tri
+    • Par distance, par note, par disponibilite, par tarif
+    • Filtre : Artisans verifies seulement
+Module 4 : Messagerie et Chat
+    • Chat prive en temps reel entre artisan et client
+    • Envoi de messages texte et de photos (max 3 par message, 5 Mo)
+    • Indicateurs de lecture : envoye / delivre / lu
+    • Statut de l'artisan : En ligne / Hors ligne / Occupe
+    • Modeles de reponse rapide pour les artisans
+    • Partage de localisation GPS pour le rendez-vous
+    • Notifications push pour les nouveaux messages
+Module 5 : Prise de Rendez-vous
+    • Calendrier de disponibilites renseigne par l'artisan
+    • Selection d'un creneau par le client
+    • Description de la prestation demandee + adresse d'intervention
+    • Confirmation ou refus par l'artisan avec motif optionnel
+    • Rappel 24h et 1h avant le rendez-vous par notification push
+
+Etat
+Description
+Action possible
+En attente
+Demande envoyee par le client
+Artisan : Confirmer / Refuser
+Confirme
+Artisan a accepte le RDV
+Client ou Artisan : Annuler
+En cours
+Prestation en cours
+Artisan : Marquer comme terminee
+Termine
+Prestation effectuee
+Client : Laisser un avis
+Annule
+RDV annule par l'une des parties
+Possibilite de replanifier
+
+Module 6 : Paiement Integre
+6.1 Moyens de paiement
+    • TMoney (Togocel)
+    • Moov Money / Flooz (Moov Togo)
+    • Especes (paiement hors plateforme, a declarer manuellement)
+6.2 Processus de paiement
+    • Apres confirmation de prestation terminee, le client recoit une demande de paiement
+    • Saisie du numero TMoney ou Moov Money puis confirmation par code PIN
+    • Commission plateforme deduite automatiquement (5 a 10%)
+    • Versement du solde sur le compte mobile money de l'artisan
+6.3 Gestion financiere
+    • Historique detaille des transactions (date, montant, client, prestation)
+    • Recu numerique telechargeable en PDF
+    • Tableau de synthese mensuelle des revenus pour l'artisan
+6.4 Securite des paiements
+    • Integration via les API officielles TMoney et Flooz uniquement
+    • Aucun numero de compte mobile money stocke en clair
+    • Chiffrement TLS 1.3 pour toutes les communications financieres
+
+Module 7 : Notation et Avis
+    • Note de 1 a 5 etoiles apres chaque prestation terminee
+    • Notation sur 3 criteres : Qualite du travail, Ponctualite, Communication
+    • Commentaire ecrit optionnel (max 300 caracteres)
+    • Seuls les clients ayant effectue un paiement peuvent noter
+    • Delai de 7 jours apres la prestation pour laisser un avis
+    • Reponse de l'artisan a un avis possible
+Module 8 : Tableau de Bord Artisan
+    • Statistiques : demandes recues, prestations effectuees, revenus (jour/semaine/mois)
+    • Chiffre d'affaires realise via la plateforme
+    • Note moyenne et evolution, taux de reponse
+    • Calendrier visuel des rendez-vous confirmes
+    • Liste des demandes en attente de confirmation
+    • Mode "Indisponible" pour suspendre temporairement les demandes
+Module 9 : Administration (Back-Office Web)
+9.1 Gestion des utilisateurs
+    • Liste et recherche de tous les utilisateurs (artisans et clients)
+    • Verification des profils artisans (documents justificatifs)
+    • Suspension ou suppression de comptes
+9.2 Moderation et reporting
+    • Traitement des signalements d'avis abusifs et validation des photos
+    • Tableau de bord des transactions, rapport des commissions percues
+    • Statistiques : inscriptions, volume transactions, metiers les plus recherches
+    • Export des rapports en Excel/CSV
+
+3. EXIGENCES NON FONCTIONNELLES
+3.1 Performance
+
+Critere
+Exigence
+Contexte de mesure
+Temps de chargement
+< 3 secondes
+Sur connexion 3G/4G
+Recherche d'artisans
+< 1.5 secondes
+Resultat geolocalise
+Envoi de message
+< 500 ms
+Latence temps reel
+Traitement paiement
+< 5 secondes
+Via API mobile money
+Disponibilite (uptime)
+> 99.5%
+Mesure mensuelle
+3.2 Securite
+    • Chiffrement HTTPS / TLS 1.3 pour toutes les communications
+    • Tokens d'authentification JWT avec expiration (24h)
+    • Aucune donnee sensible stockee en clair
+    • Protection contre les injections SQL et XSS
+    • Rate limiting sur les endpoints d'authentification
+    • Conformite avec les recommandations OWASP Mobile
+3.3 Compatibilite
+
+Plateforme
+Version minimale
+Version cible
+Android
+Android 8.0 (API 26)
+Android 12+
+iOS
+iOS 13
+iOS 16+
+Taille d'ecran
+5 pouces minimum
+5" a 7"
+Connexion reseau
+3G (1 Mbps)
+4G LTE
+3.4 Accessibilite et Ergonomie
+    • Interface simple et intuitive, adaptee aux utilisateurs peu technophiles
+    • Icones claires avec textes explicatifs
+    • Taille de police minimale 14px pour la lisibilite en plein soleil
+    • Mode economie de donnees (compression des images)
+    • Fonctionnement partiel en mode hors ligne
+3.5 Langues
+    • Version initiale en Francais
+    • Architecture preparee pour l'ajout de l'Ewe et du Kabye
+    • Internationalisation (i18n) implementee des la version 1.0
+
+4. ARCHITECTURE TECHNIQUE
+4.1 Stack Technologique
+
+Composant
+Technologie
+Justification
+Application mobile
+React Native (Expo)
+Code unique iOS/Android, ecosysteme riche
+Backend / API REST
+Node.js + NestJS
+Performance, typage fort, scalabilite
+Base de donnees
+PostgreSQL + PostGIS
+Requetes spatiales et geolocalisation
+Chat temps reel
+Socket.io (WebSockets)
+Latence faible, bidirectionnel
+Paiements
+API TMoney + API Flooz/Moov
+Integration native Mobile Money Togo
+Authentification
+OTP SMS (Africa's Talking)
+Adapte au contexte local togolais
+Stockage fichiers
+AWS S3 / DigitalOcean Spaces
+Scalable, CDN integre
+Notifications push
+Firebase Cloud Messaging
+Support Android et iOS
+Cartes
+OpenStreetMap + Mapbox
+Gratuit, donnees Afrique a jour
+Hebergement
+DigitalOcean Droplet + Managed DB
+Couts maitrisés, simple
+Back-office web
+React.js + Ant Design
+Interface admin rapide a developper
+CI/CD
+GitHub Actions
+Automatisation du deploiement
+4.2 Modele de Donnees
+
+Entite
+Attributs principaux
+User
+id, phone, name, type (artisan/client), created_at, is_verified
+ArtisanProfile
+user_id, metier, description, zone, lat, lng, rayon_km, tarifs, note_moy
+Photo
+id, artisan_id, url, created_at
+Conversation
+id, artisan_id, client_id, created_at
+Message
+id, conv_id, sender_id, content, type, read_at, created_at
+Appointment
+id, artisan_id, client_id, date, status, description, adresse
+Transaction
+id, appointment_id, montant, commission, methode, status, ref_externe
+Review
+id, appointment_id, note, commentaire, reponse_artisan, created_at
+
+5. MAQUETTES FONCTIONNELLES (WIREFRAMES)
+Les maquettes ci-dessous decrivent la structure de chaque ecran principal. Les implementations visuelles finales seront realisees avec Figma en phase de conception.
+
+Ecran 1 : Splash Screen / Onboarding
+    • Logo ArtisanConnect centre avec animation de demarrage
+    • Slogan : "Trouvez l'artisan ideal pres de chez vous"
+    • 3 slides d'introduction illustrees (artisans en action)
+    • Boutons : "Creer un compte" (principal) et "Se connecter" (secondaire)
+Ecran 2 : Inscription / Connexion
+    • Champ : Numero de telephone (indicatif +228 pre-rempli)
+    • Bouton : "Recevoir le code SMS"
+    • Champ OTP a 6 chiffres (apparait apres envoi du SMS)
+    • Minuteur 10 min + option "Renvoyer le code"
+    • Pour inscription : selection du type de compte (Artisan / Client)
+Ecran 3 : Accueil Client
+    • Barre de recherche en haut : "Quel artisan cherchez-vous ?"
+    • Grille de categories visuelles avec icones
+    • Section "Pres de vous" : artisans proches en liste et sur carte
+    • Onglets de navigation bas : Accueil | Recherche | Messages | RDV | Profil
+Ecran 4 : Profil Artisan (vue publique)
+    • Photo de profil + Nom + Metier + Badge Verifie (si applicable)
+    • Note etoiles + nombre d'avis + distance
+    • Galerie de photos de realisations (grille 3 colonnes, swipeable)
+    • Bouton "Contacter" (ouvre le chat) + Bouton "Prendre RDV"
+    • Liste des avis recents avec notes
+Ecran 5 : Chat
+    • En-tete : Photo + Nom de l'artisan + indicateur En ligne/Hors ligne
+    • Zone de messages avec bulles differenciees client/artisan
+    • Zone de saisie : champ texte + icone photo + bouton envoyer
+    • Bouton d'action rapide : "Proposer un RDV"
+Ecran 6 : Prise de Rendez-vous
+    • Calendrier mensuel : jours disponibles (vert) / indisponibles (gris)
+    • Selection d'un jour -> creneaux horaires disponibles
+    • Champ : Description de la prestation
+    • Champ : Adresse d'intervention (localisation automatique optionnelle)
+    • Bouton : "Envoyer la demande de RDV"
+Ecran 7 : Paiement
+    • Recapitulatif : artisan, date, description de la prestation
+    • Montant a payer (convenu lors du chat)
+    • Selection : TMoney ou Moov Money
+    • Champ : Numero de telephone du compte mobile money
+    • Bouton "Payer maintenant" + ecran de confirmation avec reference
+Ecran 8 : Tableau de Bord Artisan
+    • Statistiques du mois : Demandes / Prestations / Revenus
+    • Demandes en attente de confirmation (liste prioritaire)
+    • Calendrier des RDV de la semaine
+    • Bouton de mise en mode "Indisponible"
+
+6. MODELE ECONOMIQUE
+6.1 Sources de Revenus
+
+Source
+Description
+Taux / Montant
+Phase
+Commission transactions
+% preleve sur chaque paiement via la plateforme
+5 a 8%
+Lancement
+Abonnement Artisan Premium
+Visibilite prioritaire, profil mis en avant
+2 000 - 5 000 FCFA/mois
+Phase 2
+Mise en avant du profil
+Apparition en tete de liste lors des recherches
+1 000 FCFA/semaine
+Phase 2
+Publicite locale
+Espaces publicitaires pour PME et commerces locaux
+Tarif negociable
+Phase 3
+Abonnement Entreprise
+Compte multi-artisans pour les entreprises
+Sur devis
+Phase 3
+6.2 Modele Freemium pour les Artisans
+
+Fonctionnalite
+Gratuit
+Premium
+Profil de base
+Oui
+Oui
+Galerie photos
+3 photos
+Illimitees
+Reception de messages et RDV
+Oui
+Oui
+Paiement mobile integre
+Oui
+Oui
+Mise en avant dans la recherche
+Non
+Oui
+Badge Premium visible
+Non
+Oui
+Statistiques avancees
+Non
+Oui
+Support prioritaire
+Non
+Oui
+
+7. PLANNING PREVISIONNEL
+
+Phase
+Description
+Duree
+Livrable
+Phase 1 - Conception
+Maquettes Figma, validation parcours, architecture technique
+4 semaines
+Maquettes validees, user stories
+Phase 2 - Dev MVP
+Auth, profils, recherche geoloc, chat, prise de RDV
+12 semaines
+Application fonctionnelle Android
+Phase 3 - Paiement & Admin
+Integration TMoney/Flooz, back-office administration
+4 semaines
+Paiements integres, admin OK
+Phase 4 - Tests
+Tests fonctionnels, corrections bugs, publication beta
+4 semaines
+APK beta, bugs corriges
+Phase 5 - Lancement
+Lancement officiel Lome, onboarding artisans, marketing
+4 semaines
+100+ artisans, app publique
+Phase 6 - Extension
+Extension autres villes, fonctionnalites premium
+Continu
+V1.1, V1.2, V2.0...
+
+Duree totale estimee du MVP au lancement : 6 mois
+
+8. BUDGET ESTIMATIF
+8.1 Developpement
+
+Poste
+Description
+Cout estime (FCFA)
+Developpeur mobile (React Native)
+6 mois x 1 developpeur
+1 800 000 - 3 000 000
+Developpeur backend (Node.js)
+6 mois x 1 developpeur
+1 500 000 - 2 500 000
+Designer UI/UX
+2 mois x 1 designer
+600 000 - 1 000 000
+Chef de projet / QA
+6 mois
+900 000 - 1 500 000
+TOTAL DEVELOPPEMENT
+
+4 800 000 - 8 000 000
+8.2 Infrastructure et Services
+
+Poste
+Cout mensuel (FCFA)
+Cout annuel (FCFA)
+Hebergement DigitalOcean (Droplet + BD)
+25 000 - 50 000
+300 000 - 600 000
+Stockage S3 / Spaces (photos)
+5 000 - 15 000
+60 000 - 180 000
+SMS OTP (Africa's Talking)
+Variable (par SMS)
+50 000 - 150 000
+Firebase (notifications push)
+Gratuit puis payant
+0 - 60 000
+Domaine et certificat SSL
+Annuel
+30 000
+TOTAL INFRASTRUCTURE
+
+440 000 - 1 020 000/an
+8.3 Marketing et Lancement
+
+Action
+Budget (FCFA)
+Creation de contenu (reseaux sociaux)
+200 000 - 400 000
+Publicite Facebook/Instagram
+300 000 - 600 000
+Evenements de lancement et sensibilisation
+500 000 - 1 000 000
+Impression de flyers et affiches
+100 000 - 200 000
+TOTAL MARKETING LANCEMENT
+1 100 000 - 2 200 000
+
+BUDGET TOTAL ESTIME : 6 340 000 - 11 220 000 FCFA
+
+9. RISQUES ET MITIGATION
+
+Risque
+Niveau
+Mitigation
+Faible adoption par les artisans
+Eleve
+Programme d'onboarding actif, formation, ambassadeurs locaux, inscription gratuite
+Mauvaise qualite des connexions reseau
+Moyen
+Mode offline partiel, compression des donnees, UI optimisee
+Fraude et faux profils artisans
+Moyen
+Verification par photo ID, notation post-prestation, signalement rapide
+Concurrence de plateformes existantes
+Faible
+Focus marche togolais, Mobile Money local, experience ultra-simplifiee
+Problemes integration API TMoney/Flooz
+Moyen
+Contact precoce avec operateurs, plan B : paiement hors app
+Cout d'acquisition client eleve
+Moyen
+Marketing communautaire, partenariats associations d'artisans
+Changement reglementaire Mobile Money
+Faible
+Veille reglementaire, conformite UEMOA, relation etroite operateurs
+
+10. GLOSSAIRE
+
+Terme
+Definition
+API
+Application Programming Interface : interface permettant a deux applications de communiquer
+Artisan
+Professionnel exercant un metier manuel sur la plateforme (plombier, tailleur, soudeur...)
+Back-office
+Interface web d'administration utilisee par l'equipe ArtisanConnect
+CDN
+Content Delivery Network : reseau accelerant le chargement des fichiers
+CI/CD
+Integration Continue / Deploiement Continu : automatisation des tests et deployments
+Flooz
+Service de Mobile Money de Moov Togo
+FCM
+Firebase Cloud Messaging : service de notifications push de Google
+i18n
+Internationalisation : preparation du code pour supporter plusieurs langues
+JWT
+JSON Web Token : format securise de token d'authentification
+MVP
+Minimum Viable Product : version minimale fonctionnelle du produit
+NestJS
+Framework Node.js pour creer des API REST robustes et scalables
+OTP
+One-Time Password : code a usage unique envoye par SMS pour l'authentification
+PostGIS
+Extension PostgreSQL pour les requetes geographiques et spatiales
+React Native
+Framework JavaScript de Meta pour applications mobiles iOS et Android
+Socket.io
+Bibliotheque JavaScript pour la communication temps reel (WebSockets)
+TLS
+Transport Layer Security : protocole de chiffrement des communications internet
+TMoney
+Service de Mobile Money de Togocel (Togo Telecom)
+UX
+User Experience : qualite et facilite d'utilisation de l'application
+WebSocket
+Protocole de communication bidirectionnelle en temps reel
+
+
+--- Fin du Cahier des Charges - ArtisanConnect v1.0 - Mai 2026 ---
